@@ -1,7 +1,27 @@
 # any-stack-docs
 
-How the any projects fit together: run coding agents on your own Kubernetes.
-They plan in the open, remember what was decided, and work without seeing your
-credentials.
+Run coding agents on your own Kubernetes: they plan in the open, remember what was decided, and work without seeing your credentials.
 
-The pages are being written. License: [Apache-2.0](LICENSE).
+This repository holds the pages about the any projects as a family. It is for architects and DevOps engineers who want to know how the parts fit, what the trust model is and where it ends. It holds no code and no settings: those are in each project's repository. All projects are young and the session operator is alpha, so this is not for you if you need an API that will not change. Credential isolation has [limits](docs/security.md).
+
+## Pages
+
+- [Overview](docs/_index.md): the map and which project to start with
+- [Architecture](docs/architecture.md): diagram, storage, needs
+- [A change from idea to merge](docs/walkthrough.md)
+- [Security model](docs/security.md)
+- [Adoption paths](docs/adoption.md)
+- [Comparisons](docs/compare/_index.md): [kagent](docs/compare/kagent.md), [RAG](docs/compare/rag.md), [spec-driven development](docs/compare/spec-driven.md)
+
+## The projects
+
+- [any-rag](https://github.com/szymonrychu/any-rag): shared document search for agents ([page](docs/projects/any-rag.md))
+- [any-sdd](https://github.com/szymonrychu/any-sdd): specs, questions and approvals for agent work ([page](docs/projects/any-sdd.md))
+- [any-agents-session-operator](https://github.com/szymonrychu/any-agents-session-operator): Claude Code sessions as Kubernetes objects ([page](docs/projects/session-operator.md))
+- [any-agents-matrix-connector](https://github.com/szymonrychu/any-agents-matrix-connector): talk to those sessions from a Matrix room ([page](docs/projects/matrix-connector.md))
+- [any-secrets](https://github.com/szymonrychu/any-secrets): agents put passwords into encrypted files without seeing them ([page](docs/projects/any-secrets.md))
+- [any-skills](https://github.com/szymonrychu/any-skills): serves skills to agents over MCP ([page](docs/projects/any-skills.md))
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE).
