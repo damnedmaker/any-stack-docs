@@ -1,12 +1,20 @@
 name: ci
 
+# Checks every push and pull request. On main the site that passed them is
+# deployed to GitHub Pages, once Pages is enabled in the repository settings.
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+# Runs on main go one after another, so an older one cannot deploy over a newer site.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   site:
@@ -19,5 +27,51 @@ jobs:
       - run: mise run lint
       - run: mise run test
       - run: mise run check
-      - run: mise run image # builds the site first
-      - run: mise run smoke:image
+      - run: mise run build
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: public
+
+  # A job of its own, so that nothing names the github-pages environment or gets
+  # write permissions while Pages is off.
+  pages:
+    needs: site
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: read
+    outputs:
+      enabled: ${{ steps.pages.outputs.enabled }}
+    steps:
+      # Only "not found" means off; any other answer of the API fails the run.
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if answer=$(gh api "repos/$GITHUB_REPOSITORY/pages" 2>&1); then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          elif grep -q 'HTTP 404' <<<"$answer"; then
+            echo "::notice::GitHub Pages is not enabled for this repository, not deploying"
+          else
+            echo "$answer" >&2
+            exit 1
+          fi
+
+  deploy:
+    needs: pages
+    if: needs.pages.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

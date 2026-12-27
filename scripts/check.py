@@ -9,8 +9,13 @@ import os
 import pathlib
 import re
 import sys
+import tomllib
 from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
+
+# The site's own host: an absolute address of it is checked like a relative one.
+CONFIG = pathlib.Path(__file__).resolve().parent.parent / "hugo.toml"
+HOST = urlsplit(tomllib.loads(CONFIG.read_text())["baseURL"]).netloc
 
 # En and em dashes, smart quotes, arrows.
 PUNCTUATION = re.compile("[\u2013-\u2015\u2018-\u201f\u2190-\u21ff\u27f0-\u27ff\u2900-\u297f]")
@@ -21,7 +26,7 @@ CHECKED = re.compile(r"Checked on (\d{4}-\d{2}-\d{2}), against version \S+")
 BLOCK = re.compile(r"\s*($|#|>|```|~~~|[-*+] |\d+\. )")
 DELIMITER = re.compile(r"\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*")
 SKIP = {".git", "public", "resources", "__pycache__", "images", "vendor"}
-TEXT = {".md", ".html", ".css", ".js", ".toml", ".yml", ".yaml", ".sh", ".py", ".lock", ".conf", ".txt"}
+TEXT = {".md", ".html", ".css", ".js", ".toml", ".yml", ".yaml", ".sh", ".py", ".lock", ".txt"}
 
 
 def files(root):
@@ -129,11 +134,20 @@ def sources(root, deny, today):
     return errors
 
 
+def own(link):
+    """The link as a site path when it names the site's own host."""
+    url = urlsplit(link)
+    if url.netloc != HOST or url.scheme not in ("", "http", "https"):
+        return link
+    return url._replace(scheme="", netloc="", path=url.path or "/").geturl()
+
+
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__()
         self.ids, self.links, self.loads = set(), [], []
         self.feed(text)
+        self.links, self.loads = [own(x) for x in self.links], [own(x) for x in self.loads]
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
