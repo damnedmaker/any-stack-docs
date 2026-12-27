@@ -12,8 +12,10 @@
   let frame = 0, last = 0, time = 0, visible = false; // until observed
 
   function resize() {
-    width = hero.clientWidth;
-    height = hero.clientHeight;
+    // Without style.css the canvas box follows the bitmap: wait for the style.
+    if (getComputedStyle(canvas).position !== "absolute") return;
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
     const ratio = Math.min(devicePixelRatio || 1, 2);
     canvas.width = width * ratio;
     canvas.height = height * ratio;
@@ -82,5 +84,7 @@
     visible = entries[entries.length - 1].isIntersecting;
     run();
   }, { rootMargin: "-1px 0px 0px 0px" }).observe(hero);
-  resize();
+  // The box can change without a window resize, such as when the style arrives
+  // late. This also reports the first size.
+  new ResizeObserver(resize).observe(canvas);
 })();
