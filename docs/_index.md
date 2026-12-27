@@ -15,7 +15,7 @@ This is not for you yet if you need an API that will not change: all of this is 
 | [Session operator](projects/session-operator.md) | Each agent run needs a place to work, a way to reach it and tokens to use | Yes, with Cilium |
 | [Matrix connector](projects/matrix-connector.md) | The agent runs on a cluster, not where people talk | Yes, with the session operator |
 | [any-secrets](projects/any-secrets.md) | An agent that writes a password reads it into its transcript | No to try it; a deployment runs on a cluster |
-| [any-skills](projects/any-skills.md) | any-skills serves skills to agents over MCP: [repository](https://github.com/szymonrychu/any-skills) | |
+| [any-skills](projects/any-skills.md) | any-skills serves skills to agents over MCP: [repository](https://github.com/szymonrychu/any-skills) | See its repository |
 
 ## Which one to start with
 

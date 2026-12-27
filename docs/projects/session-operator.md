@@ -18,7 +18,25 @@ Secret that you put into the agent container yourself is readable by the agent.
 
 ![Terminal: kubectl get lists the login, the Agent and the session pool, each accepted](https://raw.githubusercontent.com/szymonrychu/any-agents-session-operator/846efe2c0b73a9efd7e98916e79dd830c09966b3/docs/images/objects.svg)
 
+```text
+$ kubectl -n sessions get agentauths,agents,sessionpools
+NAME                              ACCEPTED   AGE
+agentauth.any-agents.io/example   True       15s
+
+NAME                                ACCEPTED   AGE
+agent.any-agents.io/release-notes   True       15s
+
+NAME                                      QUEUED   RUNNING   WARM   MAX   AGE
+sessionpool.any-agents.io/release-notes   0        1                2     15s
+```
+
 ![Terminal: kubectl get sessions lists one running session of a pool](https://raw.githubusercontent.com/szymonrychu/any-agents-session-operator/846efe2c0b73a9efd7e98916e79dd830c09966b3/docs/images/sessions.svg)
+
+```text
+$ kubectl -n sessions get sessions
+NAME                       PHASE     RUN   POOL            AGE
+release-notes-3lcoouoaj7   Running   1     release-notes   12s
+```
 
 ## Messages to a running session
 
