@@ -22,10 +22,10 @@ Secret that you put into the agent container yourself is readable by the agent.
 
 ## Messages to a running session
 
-A message sent while Claude works is typed into an interactive Claude Code, which records it at
-the next tool boundary or when the turn ends. A running turn can also be interrupted. Messages are
-text only. Permission prompts are switched off, and so are plan mode and the tool Claude uses to
-ask questions.
+A message sent while Claude works is typed into an interactive Claude Code. Claude reads it at the
+next tool boundary, inside the running turn, or right after the turn if no tool call follows. A
+running turn can also be interrupted. Messages are text only. Permission prompts are switched off,
+and so are plan mode and the tool Claude uses to ask questions.
 
 ## For whom
 
