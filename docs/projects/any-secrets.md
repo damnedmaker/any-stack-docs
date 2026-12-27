@@ -15,7 +15,25 @@ deployment. Each tool call writes one audit log line.
 
 ![Terminal: the answer to a file edit is a curl command with a one-time link](https://raw.githubusercontent.com/szymonrychu/any-secrets/e5b822b5f7d5a6c395106457253a3cfeb017ea15/docs/images/agent.svg)
 
+```text
+$ any-secrets-demo call try file_edit '{"edits":[{"op":"set","path":["app","secondPassword"],"secret":"demo-database","key":"password"}]}' |
+  sed 's#/files/[^ ]*#/files/...#'
+{
+  "command": "curl -sS --fail-with-body --data-binary @FILE https://secrets.example.test/files/... -o FILE.new && mv FILE.new FILE",
+  "expires_at": "2026-12-27T08:39:36Z"
+}
+```
+
 ![Terminal: two audit lines, with caller, tenant, secret, path and result](https://raw.githubusercontent.com/szymonrychu/any-secrets/e5b822b5f7d5a6c395106457253a3cfeb017ea15/docs/images/audit.svg)
+
+```text
+$ grep 'msg=audit' try/server.log | head -2 |
+  sed -e 's/.*msg=audit //' -e 's/ link=/\n  link=/'
+tool=secret_generate by=demo sub=demo tenant=team-a secrets=[demo-database@1] paths=[]
+  link=false result=ok
+tool=file_edit by=demo sub=demo tenant=team-a secrets=[demo-database@1] paths="[[\"app\",\"password\"]]"
+  link=false result=ok
+```
 
 ## For whom
 

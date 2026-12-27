@@ -17,7 +17,23 @@ in the operator, and the settings are Kubernetes custom resources.
 
 ![Terminal: the connector and the room, both accepted](https://raw.githubusercontent.com/szymonrychu/any-agents-matrix-connector/92263086a82c18fcbf30291de4413e5734b2716a/docs/images/step-1-objects.svg)
 
+```text
+$ kubectl -n sessions get amc,amr
+NAME                                      ACCEPTED   CONNECTED   AGE
+agentmatrixconnector.any-agents.io/chat   True       True        0s
+
+NAME                                  ACCEPTED   POOL   AGE
+agentmatrixroom.any-agents.io/first   True       chat   0s
+```
+
 ![Terminal: the connector's counters after messages: some posted to the agent, some ignored, one reply sent](https://raw.githubusercontent.com/szymonrychu/any-agents-matrix-connector/92263086a82c18fcbf30291de4413e5734b2716a/docs/images/step-2-counters.svg)
+
+```text
+$ curl -s localhost:9090/metrics | grep -E '^amc_(inbound|sends)_total'
+amc_inbound_total{connector="sessions/chat",result="ignored"} 2
+amc_inbound_total{connector="sessions/chat",result="posted"} 1
+amc_sends_total{result="ok",tool="matrix_send"} 1
+```
 
 ## For whom
 
