@@ -1,0 +1,9 @@
+baseURL = "/"
+title = "any"
+contentDir = "docs"
+disableKinds = ["taxonomy", "term", "rss", "sitemap"]
+disableHugoGeneratorInject = true
+
+# The typographer would turn quotes and dashes into the characters the checks reject.
+[markup.goldmark.extensions]
+typographer = false

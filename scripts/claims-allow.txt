@@ -1,0 +1,2 @@
+# Phrases that may use a word of the claim check, such as version names.
+stable release

@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{- /* The first screen: the title and the first paragraph of docs/_index.md. */}}
+{{- $body := replaceRE `(?s)^\s*<h1[^>]*>.*?</h1>` "" .Content }}
+{{- $lead := "" }}
+{{- with findRE `(?s)<p>.*?</p>` $body 1 }}{{ $lead = index . 0 }}{{ $body = replace $body $lead "" 1 }}{{ end }}
+<header class="hero">
+  <h1>{{ partial "title.html" . }}</h1>
+  {{ $lead | safeHTML }}
+  <p class="links"><a href="#text">Overview</a> <a href="https://github.com/szymonrychu/any-stack-docs">GitHub</a></p>
+</header>
+<main id="text">
+  {{ $body | safeHTML }}
+</main>
+{{ partial "nav.html" . }}
+{{ end }}

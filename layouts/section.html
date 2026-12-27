@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ partial "nav.html" . }}
+<main>
+  {{ .Content }}
+  {{- if not .File }}
+  <h1>{{ .Title }}</h1>
+  <ul>
+    {{- range .Pages }}
+    <li><a href="{{ .RelPermalink }}">{{ partial "title.html" . }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</main>
+{{ end }}

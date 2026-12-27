@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ partial "title.html" . }}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  {{- block "main" . }}{{ end }}
+  {{- if and (not .IsHome) (.Store.Get "mermaid") }}
+  <script src="/vendor/mermaid.min.js"></script>
+  <script src="/mermaid-init.js"></script>
+  {{- end }}
+</body>
+</html>
