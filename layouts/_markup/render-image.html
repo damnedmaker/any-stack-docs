@@ -1,0 +1,12 @@
+{{- /* A picture is written as its raw GitHub address, pinned as in images.lock,
+       and served from this site. */ -}}
+{{- $src := "" -}}
+{{- with findRESubmatch `^https://raw\.githubusercontent\.com/szymonrychu/([^/]+)/([0-9a-f]{40})/docs/images/([^/]+)$` .Destination -}}
+  {{- $m := index . 0 -}}
+  {{- if in (split (os.ReadFile "images.lock") "\n") (printf "%s %s %s" (index $m 1) (index $m 2) (index $m 3)) -}}
+    {{- $src = printf "/images/%s/%s" (index $m 1) (index $m 3) -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $src }}{{ errorf "%s: picture is not in images.lock: %s" .Page.File.Path .Destination }}{{ end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy">
+{{- /**/ -}}

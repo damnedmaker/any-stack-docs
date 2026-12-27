@@ -1,0 +1,33 @@
+[tools]
+hugo = "0.173.0"
+python = "3.12.16"
+shellcheck = "0.12.0"
+
+[tasks.lint]
+description = "Run shellcheck on the scripts"
+run = "shellcheck scripts/*.sh"
+
+[tasks.test]
+description = "Test the checks on bad input"
+run = "python3 -B -m unittest discover -s scripts -p 'test_*.py'"
+
+[tasks.check]
+description = "Check the Markdown and the other sources (ANY_DOCS_DENYLIST names a private word list)"
+run = "python3 -B scripts/check.py"
+
+[tasks.build]
+description = "Fetch the pinned pictures, build the site into public/ and check its links"
+run = """
+scripts/fetch.sh
+hugo --cleanDestinationDir --panicOnWarning
+python3 -B scripts/check.py public
+"""
+
+[tasks.image]
+description = "Build the site and the container image any-stack-docs:ci (needs Docker)"
+depends = ["build"]
+run = "docker build -t any-stack-docs:ci ."
+
+[tasks."smoke:image"]
+description = "Run any-stack-docs:ci and fetch the health path, the start page and a picture"
+run = "scripts/smoke-image.sh any-stack-docs:ci"

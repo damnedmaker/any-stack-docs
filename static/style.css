@@ -1,0 +1,21 @@
+/* Colors of the any-sdd and any-rag web UIs. */
+:root { color-scheme: light dark; --bg: #f6fafa; --panel: #e7eff0; --text: #2a3436; --muted: #576162; --link: #1b6871; --line: #a9b4b5; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0a0f10; --panel: #131b1c; --text: #dde7e9; --muted: #a2adaf; --link: #9ccfd6; --line: #404a4b; }
+}
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; }
+a { color: var(--link); }
+main, nav { max-width: 72ch; margin: 0 auto; padding: 1rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--muted); }
+img { max-width: 100%; height: auto; }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--panel); border-radius: 0.5rem; }
+pre.mermaid { background: none; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; }
+table { display: block; overflow-x: auto; border-collapse: collapse; }
+th, td { border: 1px solid var(--line); padding: 0.25rem 0.75rem; text-align: left; vertical-align: top; }
+/* The first screen is dark for every visitor. */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1rem; text-align: center; background: #0a0f10; color: #dde7e9; }
+.hero h1 { max-width: 24ch; font-size: clamp(1.75rem, 5vw, 3rem); line-height: 1.2; }
+.hero p { max-width: 60ch; color: #a2adaf; }
+.hero a { color: #9ccfd6; }
+.links { display: flex; gap: 2rem; }

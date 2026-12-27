@@ -1,0 +1,17 @@
+{{- /* Relative .md links work on GitHub; here they become page addresses. */ -}}
+{{- $href := .Destination -}}
+{{- $u := urls.Parse .Destination -}}
+{{- if and (not $u.IsAbs) $u.Path -}}
+  {{- $target := "" -}}
+  {{- if strings.HasSuffix $u.Path ".md" -}}
+    {{- $target = site.GetPage (printf "/%s" (path.Join .Page.File.Dir $u.Path)) -}}
+  {{- end -}}
+  {{- with $target -}}
+    {{- $href = .RelPermalink -}}
+    {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+  {{- else -}}
+    {{- errorf "%s: broken link: %s" .Page.File.Path .Destination -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}">{{ .Text }}</a>
+{{- /**/ -}}
