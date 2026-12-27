@@ -28,5 +28,7 @@ This repository is public: no secrets, internal hostnames or private names.
 A push to main that passes CI is deployed to GitHub Pages at
 https://anystack.damnedmaker.com (job `deploy` in `.github/workflows/ci.yml`).
 While Pages is not enabled in the repository settings the run says so and skips
-the deploy; after enabling it, run the `ci` workflow on main by hand. There are
-no releases and no tags.
+the deploy. The owner enables it under Settings, Pages, Source "GitHub Actions",
+then sets the custom domain `anystack.damnedmaker.com`. After that, start a new
+manual run of the `ci` workflow on main (not "Re-run all jobs"). There are no
+releases and no tags.

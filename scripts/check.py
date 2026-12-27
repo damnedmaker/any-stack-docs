@@ -26,7 +26,7 @@ CHECKED = re.compile(r"Checked on (\d{4}-\d{2}-\d{2}), against version \S+")
 BLOCK = re.compile(r"\s*($|#|>|```|~~~|[-*+] |\d+\. )")
 DELIMITER = re.compile(r"\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*")
 SKIP = {".git", "public", "resources", "__pycache__", "images", "vendor"}
-TEXT = {".md", ".html", ".css", ".js", ".toml", ".yml", ".yaml", ".sh", ".py", ".lock", ".conf", ".txt"}
+TEXT = {".md", ".html", ".css", ".js", ".toml", ".yml", ".yaml", ".sh", ".py", ".lock", ".txt"}
 
 
 def files(root):

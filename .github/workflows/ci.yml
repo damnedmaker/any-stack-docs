@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# Runs on main go one after another, so an older one cannot deploy over a newer site.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   site:
     runs-on: ubuntu-latest
