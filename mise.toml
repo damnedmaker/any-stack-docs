@@ -1,4 +1,5 @@
 [tools]
+helm = "3.22.2"
 hugo = "0.173.0"
 python = "3.12.16"
 shellcheck = "0.12.0"
@@ -6,6 +7,10 @@ shellcheck = "0.12.0"
 [tasks.lint]
 description = "Run shellcheck on the scripts"
 run = "shellcheck scripts/*.sh"
+
+[tasks."check:chart"]
+description = "Lint and render charts/any-stack-docs"
+run = "scripts/check-chart.sh"
 
 [tasks.test]
 description = "Test the checks on bad input"

@@ -13,12 +13,14 @@ This repository is public: no secrets, internal hostnames or private names.
   Never copy a picture into this repository.
 - `docs/compare/`: each page has a `Checked on YYYY-MM-DD, against version X`
   line and a link in every table row.
+- `charts/any-stack-docs/`: the Helm chart. No ingress objects or host names.
 - `layouts/`, `static/`, `hugo.toml`: the Hugo templates and style.
 - `scripts/`: fetch, checks and their tests.
 
 ## Commands
 
     mise run lint         # shellcheck
+    mise run check:chart  # lint and render the chart
     mise run test         # the checks fail on bad input
     mise run check        # sources; ANY_DOCS_DENYLIST names a private word list
     mise run build        # fetch pictures, build public/, check links and pictures
@@ -29,5 +31,6 @@ This repository is public: no secrets, internal hostnames or private names.
 
 Rename `## Unreleased` in `CHANGELOG.md` to `## vX.Y.Z`, add a new empty
 `## Unreleased` above it and merge. CI on main, then `tag.yml`, then
-`release.yml` publish `ghcr.io/szymonrychu/any-stack-docs:X.Y.Z`.
+`release.yml` publish `ghcr.io/szymonrychu/any-stack-docs:X.Y.Z` and the chart
+`oci://ghcr.io/szymonrychu/charts/any-stack-docs` of the same version.
 Do not push tags by hand.

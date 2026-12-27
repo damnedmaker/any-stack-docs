@@ -1,0 +1,27 @@
+image:
+  repository: ghcr.io/szymonrychu/any-stack-docs
+  # Empty means the chart appVersion, which the published chart sets to the release version.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+# Secrets for pulling the image from a private registry, as a list of {name: secret}.
+imagePullSecrets: []
+
+replicaCount: 1
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    memory: 64Mi
+
+networkPolicy:
+  # Who may reach port 8080, as NetworkPolicy peers. Empty means nobody.
+  # - namespaceSelector:
+  #     matchLabels:
+  #       kubernetes.io/metadata.name: ingress
+  #   podSelector:
+  #     matchLabels:
+  #       app.kubernetes.io/name: ingress-controller
+  ingressFrom: []
