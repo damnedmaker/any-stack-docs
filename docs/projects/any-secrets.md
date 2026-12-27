@@ -1,3 +1,45 @@
 # any-secrets
 
-Being written.
+Let an agent put a password into an encrypted file in git without seeing it.
+
+## What it does
+
+An agent that edits your deployment repository needs to put passwords into it, and whatever it
+reads lands in its transcript. [any-secrets](https://github.com/szymonrychu/any-secrets) is an MCP server that keeps the
+values. The agent names a secret and a YAML path, hands over a
+[SOPS](https://github.com/getsops/sops) file and gets it back with the value inside, still
+encrypted. No tool returns a value or takes one.
+
+The server can make random values itself, and a person can declare known ones in a file of the
+deployment. Each tool call writes one audit log line.
+
+![Terminal: the answer to a file edit is a curl command with a one-time link](https://raw.githubusercontent.com/szymonrychu/any-secrets/e5b822b5f7d5a6c395106457253a3cfeb017ea15/docs/images/agent.svg)
+
+![Terminal: two audit lines, with caller, tenant, secret, path and result](https://raw.githubusercontent.com/szymonrychu/any-secrets/e5b822b5f7d5a6c395106457253a3cfeb017ea15/docs/images/audit.svg)
+
+## For whom
+
+People whose agents change deployments that keep secrets in SOPS YAML files.
+
+## What it does not protect against
+
+It protects against accidents and leaks into transcripts, not against a hostile agent that
+decides where a value goes. An agent that puts a value into a place it controls can read it after
+the deploy. Review does not stop this if a pipeline runs branch code beside the decryption keys.
+
+## When not to use it
+
+- Your agents are hostile, or run code beside the decryption keys.
+- Your secrets are not in SOPS YAML files with one document.
+- You have no OIDC issuer.
+- A person should type a value into a tool: there is no such tool.
+- You want a general secret manager that applications read from at run time.
+
+## Read more
+
+- [any-secrets on GitHub](https://github.com/szymonrychu/any-secrets)
+- [Documentation](https://github.com/szymonrychu/any-secrets/blob/main/docs/README.md)
+- [How it works](https://github.com/szymonrychu/any-secrets/blob/main/docs/how-it-works.md)
+- [Limits](https://github.com/szymonrychu/any-secrets/blob/main/docs/reference/limits.md)
+
+On this site: [architecture](../architecture.md), [security model](../security.md).
