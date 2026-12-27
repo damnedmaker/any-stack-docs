@@ -4,9 +4,19 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# git over https, not raw downloads: those answer 503 when they limit a runner.
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+export GIT_TERMINAL_PROMPT=0
+
 get() { # repository, commit, path in the repository, destination
-  curl -sSfL --retry 5 --retry-all-errors --create-dirs -o "$4" "https://raw.githubusercontent.com/szymonrychu/$1/$2/$3" ||
-    { echo "fetch: missing $1 $2 $3" >&2; exit 1; }
+  local git=(git -C "$tmp/$1")
+  [ -d "$tmp/$1" ] || git init -q --bare "$tmp/$1"
+  "${git[@]}" cat-file -e "$2^{commit}" 2>/dev/null ||
+    "${git[@]}" fetch -q --depth 1 "https://github.com/szymonrychu/$1.git" "$2" ||
+    { echo "fetch: cannot fetch $1 $2" >&2; exit 1; }
+  mkdir -p "$(dirname "$4")"
+  "${git[@]}" show "$2:$3" >"$4" || { echo "fetch: missing $1 $2 $3" >&2; exit 1; }
 }
 
 rm -rf static/images static/vendor
