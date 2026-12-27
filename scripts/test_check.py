@@ -1,5 +1,6 @@
 import datetime
 import pathlib
+import random
 import tempfile
 import unittest
 
@@ -71,6 +72,20 @@ class Checks(unittest.TestCase):
         }.items():
             with self.subTest(message):
                 self.assertIn(message, "\n".join(check.site(self.tree({"index.html": html}), [])))
+
+    def test_start_page(self):
+        script = '<script src="/hero.js"></script>'
+        self.assertEqual(check.site(self.tree({"index.html": script, "hero.js": "// x"}), []), [])
+        noise = random.Random(0).randbytes(6000).hex()
+        for message, files in {
+            "only the start page": {"index.html": "", "a/index.html": script, "hero.js": ""},
+            "5 kB": {"index.html": script, "hero.js": noise},
+            "no diagram": {"index.html": '<script src="/mermaid.js"></script>', "mermaid.js": ""},
+            "another host": {"index.html": script, "hero.js": 'fetch("https://example.com")'},
+            "100 kB": {"index.html": "x" * 100_001},
+        }.items():
+            with self.subTest(message):
+                self.assertIn(message, "\n".join(check.site(self.tree(files), [])))
 
 
 if __name__ == "__main__":
