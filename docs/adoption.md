@@ -43,4 +43,6 @@ Add one part at a time and check it before the next:
 
 To remove a part, take its MCP server out of the agents first, then uninstall its release. Read each project's notes on data before you delete a database.
 
-Next: [a change from idea to merge](walkthrough.md) shows the whole set at work.
+[A change from idea to merge](walkthrough.md) shows the whole set at work.
+
+Next: [comparisons](compare/_index.md).
