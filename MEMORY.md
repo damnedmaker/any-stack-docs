@@ -4,4 +4,5 @@
 - 2026-12-27: pictures are written in Markdown as raw GitHub addresses pinned as in images.lock, so they show on GitHub too; the build serves its own copies.
 - 2026-12-27: Mermaid is fetched from the any-sdd commit that vendors it (checksum pinned): no 3 MB file here and no new download host.
 - 2026-12-27: ANY_DOCS_DENYLIST is never committed, so CI skips the word search; run it locally before a release.
+- 2026-12-27: the build gets pinned files with a shallow git fetch: raw.githubusercontent.com answered 503 to CI runners, also with retries.
 - 2026-12-27: the start page canvas has CSS opacity 0.25, not per-line alpha: crossing lines and points would add up and break the text contrast. Muted text (#a2adaf) would fail on it.
