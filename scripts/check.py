@@ -146,24 +146,30 @@ class Page(HTMLParser):
                 self.loads.append(attrs[key] or "")
 
 
+def local(public, page, link):
+    """The site path a tag of this page names, or "" for another host."""
+    url = urlsplit(urljoin("/" + page.relative_to(public).as_posix(), link))
+    return "" if url.scheme or url.netloc else unquote(url.path)
+
+
 def start_page(public, pages):
     """Only the start page animates, and it stays light. Sizes are uncompressed
     except for the script's own limit."""
     errors = []
     start = public / "index.html"
     for path, page in pages.items():
-        if path != start and "/hero.js" in page.loads:
+        if path != start and "/hero.js" in [local(public, path, load) for load in page.loads]:
             errors.append(f"{path}: only the start page takes the animation")
     script = public / "hero.js"
     if script.is_file() and len(gzip.compress(script.read_bytes())) > 5000:
         errors.append(f"{script}: more than 5 kB gzipped")
     if start in pages:
         weight = start.stat().st_size
-        for load in pages[start].loads:
+        for load in (local(public, start, link) for link in pages[start].loads):
             if "mermaid" in load:
                 errors.append(f"{start}: the start page takes no diagram script")
             target = public / load.lstrip("/")
-            if load.startswith("/") and not load.startswith("/images/") and target.is_file():
+            if load and not load.startswith("/images/") and target.is_file():
                 weight += target.stat().st_size
                 # A stylesheet or script could fetch what no tag names.
                 if re.search(r"(https?:|[\"'(]//\w|@import)", target.read_text(errors="replace")):

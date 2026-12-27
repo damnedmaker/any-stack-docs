@@ -9,7 +9,7 @@
   // primary, secondary and the rare tertiary of the web UIs
   const color = (i) => (i % 13 === 0 ? "#d3e8ff" : i % 3 === 0 ? "#b1cbcf" : "#9ccfd6");
   let width, height, reach, points = [];
-  let frame = 0, last = 0, time = 0, visible = true;
+  let frame = 0, last = 0, time = 0, visible = false; // until observed
 
   function resize() {
     width = hero.clientWidth;
@@ -25,7 +25,7 @@
       x: Math.random(), y: Math.random(),
       vx: (Math.random() - 0.5) * 12, vy: (Math.random() - 0.5) * 6, // px a second
     });
-    draw();
+    run();
   }
 
   // Position in [-reach, size + reach], so that a point wraps around unseen.
@@ -69,7 +69,9 @@
 
   function run() {
     cancelAnimationFrame(frame);
-    if (visible && !document.hidden && !still.matches) frame = requestAnimationFrame(tick);
+    if (!visible || document.hidden) return; // nothing is drawn unseen
+    draw();
+    if (!still.matches) frame = requestAnimationFrame(tick);
   }
 
   addEventListener("resize", resize);
@@ -81,5 +83,4 @@
     run();
   }, { rootMargin: "-1px 0px 0px 0px" }).observe(hero);
   resize();
-  run();
 })();

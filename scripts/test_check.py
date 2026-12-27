@@ -79,6 +79,9 @@ class Checks(unittest.TestCase):
         noise = random.Random(0).randbytes(6000).hex()
         for message, files in {
             "only the start page": {"index.html": "", "a/index.html": script, "hero.js": ""},
+            "a/index.html: only the start page": {"index.html": "", "a/index.html": '<script src="../hero.js"></script>', "hero.js": ""},
+            "b/index.html: only the start page": {"index.html": "", "b/index.html": '<script src="/hero.js?v=1"></script>', "hero.js": ""},
+            "hero.js: refers to another host": {"index.html": '<script src="hero.js?v=1"></script>', "hero.js": 'fetch("//example.com")'},
             "5 kB": {"index.html": script, "hero.js": noise},
             "no diagram": {"index.html": '<script src="/mermaid.js"></script>', "mermaid.js": ""},
             "another host": {"index.html": script, "hero.js": 'fetch("https://example.com")'},
