@@ -64,8 +64,12 @@ class Checks(unittest.TestCase):
     def test_site(self):
         ok = '<a href="/b/#t">b</a> <a href="https://example.com">x</a>'
         self.assertEqual(check.site(self.tree({"index.html": ok, "b/index.html": '<h2 id="t">t</h2>'}), []), [])
+        own = f"https://{check.HOST}"
+        absolute = f'<a href="{own}">s</a> <a href="{own}/b/#t">b</a>'
+        self.assertEqual(check.site(self.tree({"index.html": absolute, "b/index.html": '<h2 id="t">t</h2>'}), []), [])
         for message, html in {
             "broken link": '<a href="/missing/">m</a>',
+            "broken link or missing picture: /gone/": f'<a href="{own}/gone/">g</a>',
             "broken anchor": '<a href="#none">n</a>',
             "missing picture": '<img src="/images/none.png">',
             "another host": '<img src="https://example.com/a.png">',

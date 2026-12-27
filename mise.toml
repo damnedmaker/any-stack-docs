@@ -22,12 +22,3 @@ scripts/fetch.sh
 hugo --cleanDestinationDir --panicOnWarning
 python3 -B scripts/check.py public
 """
-
-[tasks.image]
-description = "Build the site and the container image any-stack-docs:ci (needs Docker)"
-depends = ["build"]
-run = "docker build -t any-stack-docs:ci ."
-
-[tasks."smoke:image"]
-description = "Run any-stack-docs:ci and fetch the health path, the start page and a picture"
-run = "scripts/smoke-image.sh any-stack-docs:ci"
