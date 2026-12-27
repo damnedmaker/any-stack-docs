@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 get() { # repository, commit, path in the repository, destination
-  curl -sSfL --retry 3 --create-dirs -o "$4" "https://raw.githubusercontent.com/szymonrychu/$1/$2/$3" ||
+  curl -sSfL --retry 5 --retry-all-errors --create-dirs -o "$4" "https://raw.githubusercontent.com/szymonrychu/$1/$2/$3" ||
     { echo "fetch: missing $1 $2 $3" >&2; exit 1; }
 }
 

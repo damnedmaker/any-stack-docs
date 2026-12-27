@@ -36,6 +36,11 @@ class Checks(unittest.TestCase):
             "unsupported claim": ("docs/a.md", "# A\n\nIt is production-ready.\n"),
             "Checked on": ("docs/compare/k.md", "# K\n"),
             "row without a link": ("docs/compare/k.md", GOOD + "| y | none |\n"),
+            "k.md:11: table row without a link": ("docs/compare/k.md", GOOD + "\na | b\n--|--\ny | none\n"),
+            "in the future": ("docs/compare/k.md", GOOD.replace("2026-12-01", "2027-01-01")),
+            "is not a date": ("docs/compare/k.md", GOOD.replace("2026-12-01", "2026-13-01")),
+            "a.md:3: unsupported": ("docs/a.md", "# A\n\nIt is secure by\n> default.\n"),
+            "listed twice": ("images.lock", "r abc a.png\nr def a.png\n"),
         }
         for message, (name, text) in cases.items():
             with self.subTest(message):
@@ -45,6 +50,12 @@ class Checks(unittest.TestCase):
         errors = self.source("docs/a.md", "# A\n\nHidden-Word here\n", deny=["hidden-word"])
         self.assertIn("denied word", errors)
         self.assertNotIn("hidden-word", errors.lower().replace(tempfile.gettempdir(), ""))
+
+    def test_denied_word_in_a_picture(self):
+        public = self.tree({"index.html": "", "a.svg": "<text>Hidden-Word \u2192</text>"})
+        errors = check.site(public, ["hidden-word"])
+        self.assertEqual(len(errors), 1)
+        self.assertIn("a.svg:1: denied word", errors[0])
 
     def test_old_comparison_only_warns(self):
         self.assertEqual(self.source("docs/compare/k.md", GOOD.replace("2026-12-01", "2020-01-01")), "")

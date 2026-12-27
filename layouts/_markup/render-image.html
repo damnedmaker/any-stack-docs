@@ -8,5 +8,6 @@
   {{- end -}}
 {{- end -}}
 {{- if not $src }}{{ errorf "%s: picture is not in images.lock: %s" .Page.File.Path .Destination }}{{ end -}}
+{{- if not (strings.TrimSpace .PlainText) }}{{ errorf "%s: picture without alt text: %s" .Page.File.Path .Destination }}{{ end -}}
 <img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy">
 {{- /**/ -}}
