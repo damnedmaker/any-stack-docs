@@ -16,12 +16,17 @@ get() { # repository, commit, path in the repository, destination
     "${git[@]}" fetch -q --depth 1 "https://github.com/szymonrychu/$1.git" "$2" ||
     { echo "fetch: cannot fetch $1 $2" >&2; exit 1; }
   mkdir -p "$(dirname "$4")"
-  "${git[@]}" show "$2:$3" >"$4" || { echo "fetch: missing $1 $2 $3" >&2; exit 1; }
+  "${git[@]}" cat-file blob "$2:$3" >"$4" || { echo "fetch: missing $1 $2 $3" >&2; exit 1; }
 }
+
+# A name starts with a letter, digit or underscore: no option, no "..".
+segment='[A-Za-z0-9_][A-Za-z0-9_.-]*'
 
 rm -rf static/images static/vendor
 while read -r repo sha file; do
   case $repo in '' | \#*) continue ;; esac
+  [[ $repo =~ ^$segment$ && $sha =~ ^[0-9a-f]{40}$ && $file =~ ^$segment(/$segment)*$ ]] ||
+    { echo "fetch: bad line in images.lock: $repo $sha $file" >&2; exit 1; }
   get "$repo" "$sha" "docs/images/$file" "static/images/$repo/$file"
 done <images.lock
 
