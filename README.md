@@ -10,7 +10,7 @@ This repository holds the pages about the any projects as a family. It is for ar
 - [Architecture](docs/architecture.md): diagram, storage, needs
 - [A change from idea to merge](docs/walkthrough.md)
 - [Security model](docs/security.md)
-- [Adoption paths](docs/adoption.md)
+- [Start small, go big](docs/adoption.md)
 - [Examples](docs/examples/_index.md): [chat agent](docs/examples/chat-agent.md)
 - [Comparisons](docs/compare/_index.md): [kagent](docs/compare/kagent.md), [RAG](docs/compare/rag.md), [spec-driven development](docs/compare/spec-driven.md)
 

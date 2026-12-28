@@ -3,6 +3,13 @@
 The plan, the open questions and the progress of your coding agent's work, written down where you
 can answer and approve them.
 
+## Start here
+
+- Quick start: [one spec with one card](https://github.com/szymonrychu/any-sdd/blob/main/docs/quickstart/1-first-spec.md)
+- Deploy: [one container](https://github.com/szymonrychu/any-sdd/blob/main/docs/quickstart/service.md), [Kubernetes](https://github.com/szymonrychu/any-sdd/blob/main/docs/running/kubernetes.md)
+- Upgrade and move data: [migration](https://github.com/szymonrychu/any-sdd/blob/main/docs/guides/migration.md)
+- Tenants: [OIDC and tenants](https://github.com/szymonrychu/any-sdd/blob/main/docs/guides/oidc-and-tenants.md)
+
 ## What it does
 
 Agents plan in a chat window, then the reasons are gone. In any-sdd each piece of work is a spec:

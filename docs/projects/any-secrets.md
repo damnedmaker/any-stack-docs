@@ -2,6 +2,13 @@
 
 Let an agent put a password into an encrypted file in git without seeing it.
 
+## Start here
+
+- Quick start: [a test key in a local file](https://github.com/szymonrychu/any-secrets/blob/main/docs/quickstart/1-local-file.md)
+- Deploy: [run it for real](https://github.com/szymonrychu/any-secrets/blob/main/docs/quickstart/4-run-for-real.md)
+- Upgrade and move data: [migration](https://github.com/szymonrychu/any-secrets/blob/main/docs/guides/migration.md)
+- Tenants: [secrets and tenants](https://github.com/szymonrychu/any-secrets/blob/main/docs/how-it-works.md#secrets-and-tenants)
+
 ## What it does
 
 An agent that edits your deployment repository needs to put passwords into it, and whatever it
