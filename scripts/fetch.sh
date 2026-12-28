@@ -21,7 +21,7 @@ get() { # repository, commit, path in the repository, destination
 }
 
 if [ "${1:-}" = crds ]; then
-  # The newest releases when this was written: operator v0.20.0, connector v0.7.1.
+  # The newest releases when this was written: operator v0.21.0, connector v0.7.1.
   while read -r repo sha dir; do
     get "$repo" "$sha" LICENSE "$tmp/license" # any file: it fetches the commit
     files=$(git -C "$tmp/$repo" ls-tree --name-only "$sha" "$dir/")
@@ -30,7 +30,7 @@ if [ "${1:-}" = crds ]; then
       get "$repo" "$sha" "$file" "$2/${file##*/}"
     done
   done <<'END'
-any-agents-session-operator 09b9cb95b34b27d35cd779ba84d06aa2dfb91e74 config/crd
+any-agents-session-operator ba628fb88e91f715569a06717eaf7bb75bb9bb18 config/crd
 any-agents-matrix-connector 92263086a82c18fcbf30291de4413e5734b2716a charts/any-agents-matrix-connector-crds/templates
 END
   exit

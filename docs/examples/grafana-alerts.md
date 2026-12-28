@@ -6,8 +6,8 @@ These manifests and commands were not run end to end. CI only checks the manifes
 
 ## Before you apply
 
-- The session operator 0.20.0 is installed, with a `sessions` namespace and the Secret `claude-login` in it: its [install guide](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.20.0/docs/install.md).
-- Webhooks are on, with a public address your Grafana reaches: [turn it on](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.20.0/docs/triggers.md#turn-it-on). The chart value `serviceNamespaces` lists `tools`.
+- The session operator 0.21.0 is installed, with a `sessions` namespace and the Secret `claude-login` in it: its [install guide](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/install.md).
+- Webhooks are on, with a public address your Grafana reaches: [turn it on](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/triggers.md#turn-it-on). The chart value `serviceNamespaces` lists `tools`.
 - Grafana has a service account for this, with the Viewer role, and a token of it. Whether that role is enough for every tool below was not tried.
 
 ## The Grafana MCP server
@@ -36,7 +36,7 @@ openssl rand -hex 32 | tr -d '\n' | kubectl -n sessions create secret generic gr
 
 ## The manifests
 
-The Webhook is `grafana-alerts` of the operator's [examples/webhooks.yaml](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.20.0/examples/webhooks.yaml), with a longer prompt.
+The Webhook is `grafana-alerts` of the operator's [examples/webhooks.yaml](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/examples/webhooks.yaml), with a longer prompt.
 
 ```yaml
 apiVersion: any-agents.io/v1alpha1
@@ -61,7 +61,7 @@ metadata: {name: alerts, namespace: sessions}
 spec:
   authRef: claude
   harness:
-    image: ghcr.io/szymonrychu/any-agents-session-wrapper:0.20.0
+    image: ghcr.io/szymonrychu/any-agents-session-wrapper:0.21.0
   # An idle Session holds its slot in the pool.
   idleTimeout: 5m
   mcpServerRefs:
@@ -117,7 +117,7 @@ In Grafana, add a contact point of type "Webhook". Its URL is the `status.url` o
 - The filter passes firing notifications only. Others are logged as `filtered` and start nothing.
 - `reuse: true` sends a later notification to the living Session with `followupPrompt`, without a new slot.
 - Of the Grafana server the agent gets only the listed tools. The server's token stays in the MCP gateway, outside the session pod.
-- The example gives the agent nowhere to send its finding. Read it in the Session's [history](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.20.0/docs/history.md).
+- The example gives the agent nowhere to send its finding. Read it in the Session's [history](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/history.md).
 
 ## What it does not enforce
 
