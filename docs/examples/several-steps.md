@@ -12,7 +12,7 @@ A person approves a spec and a session starts: [approval starts the work](approv
 
 ## Planners and reviewers in a room
 
-A planner session starts reviewer sessions and gets their answers as messages. The operator ships it as [examples/chat.yaml](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.20.0/examples/chat.yaml): a room (`AgentsChat`), a pool of reviewers, and the operator's MCP server with `session_start`. The chart values it needs are named at its top, and its image tag is older than 0.20.0. Read [chat](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.20.0/docs/chat.md) before you use it.
+A planner session starts reviewer sessions and gets their answers as messages. The operator ships it as [examples/chat.yaml](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/examples/chat.yaml): a room (`AgentsChat`), a pool of reviewers, and the operator's MCP server with `session_start`. The chart values it needs are named at its top, and its image tag is older than 0.21.0. Read [chat](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/chat.md) before you use it.
 
 - The planner is the engine. It decides what runs next, from the messages it gets.
 - A reviewer answers only if it sends a message. The planner gets no notice when a reviewer ends without one.
@@ -22,7 +22,7 @@ A planner session starts reviewer sessions and gets their answers as messages. T
 
 ## An engine of your own
 
-Your CI job, script or workflow engine holds the order and calls the operator's API for each step: [`POST /v1/messages`](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.20.0/docs/api.md#messages). Each pool has its own token, in the Secret `<pool>-token`. Here `$API` is the address of the API and `$POOL_TOKEN` that token.
+Your CI job, script or workflow engine holds the order and calls the operator's API for each step: [`POST /v1/messages`](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/api.md#messages). Each pool has its own token, in the Secret `<pool>-token`. Here `$API` is the address of the API and `$POOL_TOKEN` that token.
 
 ```sh
 curl -sS -H @<(printf 'Authorization: Bearer %s\n' "$POOL_TOKEN") "$API/v1/messages" \

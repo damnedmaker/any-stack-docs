@@ -82,7 +82,7 @@ A session reaches its MCP servers through the gateway.
 
 - Without `allowedTools` every tool is allowed ([tool lists](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/mcp.md#servers-of-a-session)).
 - An egress rule for the host of an MCP server lets the agent go around the gateway, tool lists included. This is not checked ([limits](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/limits.md#sessions-tokens-and-the-mcp-gateway)).
-- Prompts and resources of MCP servers pass unfiltered ([limits](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/limits.md#sessions-tokens-and-the-mcp-gateway)).
+- Prompts and resources of MCP servers pass unfiltered, unless the Agent has argument rules for the server ([limits](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/limits.md#sessions-tokens-and-the-mcp-gateway)).
 - The gateway can read every Secret of the operator's namespaces, and so can the webhook process when it is on. The controller cannot read Secrets directly, but it can delete any of them, which returns the object, and mount any of them into a Job ([who else reads Secrets](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/secrets.md#who-else-reads-secrets)).
 - Unless [`mcpGateway.deniedCIDRs`](https://github.com/szymonrychu/any-agents-session-operator/blob/main/charts/any-agents-session-operator/values.yaml) holds the cluster's pod and Service ranges, a DNS name that points inside the cluster goes around the namespace limit `serviceNamespaces` ([limits](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/limits.md#sessions-tokens-and-the-mcp-gateway)).
 

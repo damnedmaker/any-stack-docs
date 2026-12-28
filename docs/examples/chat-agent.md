@@ -6,7 +6,7 @@ These manifests were not run end to end. CI only checks them against the CRD sch
 
 ## Before you apply
 
-- The session operator is installed, with a `sessions` namespace and the Secret `claude-login` in it: its [install guide](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.20.0/docs/install.md). Its chart value `serviceNamespaces` lists `matrix`; with `networkPolicy.enabled`, `networkPolicy.apiIngressFrom` also admits the connector's pods.
+- The session operator is installed, with a `sessions` namespace and the Secret `claude-login` in it: its [install guide](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/install.md). Its chart value `serviceNamespaces` lists `matrix`; with `networkPolicy.enabled`, `networkPolicy.apiIngressFrom` also admits the connector's pods.
 - The connector is installed in the namespace `matrix`, and the Secrets `matrix-bot` and `matrix-tools` exist: [step 1 of its guide](https://github.com/szymonrychu/any-agents-matrix-connector/blob/v0.7.1/docs/guides/1-first-answer.md) has the chart values and the commands. Take the chart version 0.7.1 to match the schemas used here. The chart value `secrets` must name `matrix-bot` and `chat-token`; the operator makes `chat-token` for the pool `chat`.
 - The room has encryption off and the bot is invited.
 
@@ -57,7 +57,7 @@ metadata: {name: chat, namespace: sessions}
 spec:
   authRef: claude
   harness:
-    image: ghcr.io/szymonrychu/any-agents-session-wrapper:0.20.0
+    image: ghcr.io/szymonrychu/any-agents-session-wrapper:0.21.0
   mcpServerRefs: [{name: matrix}]
 ---
 apiVersion: any-agents.io/v1alpha1

@@ -2,7 +2,7 @@
 
 You approve a spec in [any-sdd](../projects/any-sdd.md) and a session of the [session operator](../projects/session-operator.md) starts and works it. Later changes of the spec go to that session while it lives.
 
-This mapping is used in a real deployment, but the manifests and values written here were not run end to end. CI only checks the manifests against the CRD schemas, as said on the [examples page](_index.md). The any-sdd values are not checked at all. They follow any-sdd 0.33.0 and operator 0.20.0.
+This mapping is used in a real deployment, but the manifests and values written here were not run end to end. CI only checks the manifests against the CRD schemas, as said on the [examples page](_index.md). The any-sdd values are not checked at all. They follow any-sdd 0.33.0 and operator 0.21.0.
 
 ## The mapping
 
@@ -23,7 +23,7 @@ any-sdd sends a JSON body with `tenant`, `agent`, `session`, `group`, `text` and
 
 ## Before you apply
 
-- The operator is installed with a `sessions` namespace and the Secret `claude-login` in it, as in its [install guide](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.20.0/docs/install.md). Its chart values have `webhook.enabled: true` and `serviceNamespaces` lists `sdd`. With `networkPolicy.enabled`, `webhook.enabled` is not enough: `networkPolicy.webhookIngressFrom` must admit the any-sdd pods.
+- The operator is installed with a `sessions` namespace and the Secret `claude-login` in it, as in its [install guide](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/install.md). Its chart values have `webhook.enabled: true` and `serviceNamespaces` lists `sdd`. With `networkPolicy.enabled`, `webhook.enabled` is not enough: `networkPolicy.webhookIngressFrom` must admit the any-sdd pods.
 - any-sdd is installed in the namespace `sdd` with [OIDC logins](https://github.com/szymonrychu/any-sdd/blob/v0.33.0/docs/guides/oidc-and-tenants.md). The sessions log in with a client of their own, here `any-sdd-agent`, whose group may read and write in the tenant and may not approve.
 - The access token of that client has the audience any-sdd expects, the claim `typ` equal to `Bearer`, the groups claim and an `azp` that matches the client in `agent_clients`. Without that `azp` match any-sdd ignores the agent and session headers.
 - One random token is in the Secret `sdd-wake` (key `token`) of both `sdd` and `sessions`. The secret of the OIDC client is in the Secret `sdd-client` (key `secret`) of `sessions`.
@@ -61,7 +61,7 @@ metadata: {name: implementer, namespace: sessions}
 spec:
   authRef: claude
   harness:
-    image: ghcr.io/szymonrychu/any-agents-session-wrapper:0.20.0
+    image: ghcr.io/szymonrychu/any-agents-session-wrapper:0.21.0
   mcpServerRefs: [{name: sdd}]
   # An idle session holds its slot in the pool.
   idleTimeout: 10m
@@ -155,8 +155,8 @@ config:
 - A 202 means stored, not done. any-sdd does not learn whether the session did the work.
 - A `/wake` that the filter refuses also gets 202, so any-sdd counts it as delivered.
 - Without a `notify.start` entry, a subscription with no session is posted to `/wake` with no `session`. This `Webhook` answers 400, and any-sdd marks the subscription failed.
-- The session as written can read and write in any-sdd only. To change code it needs credentials and [egress rules](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.20.0/docs/egress.md).
+- The session as written can read and write in any-sdd only. To change code it needs credentials and [egress rules](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/egress.md).
 
 ## Next
 
-The rules of subscriptions and wakes are in [any-sdd's agent guide](https://github.com/szymonrychu/any-sdd/blob/v0.33.0/docs/guides/agents.md#waking-the-implementor), and those of `Webhook`s in the operator's [triggers page](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.20.0/docs/triggers.md#webhook). For work with more than one step see [several steps](several-steps.md).
+The rules of subscriptions and wakes are in [any-sdd's agent guide](https://github.com/szymonrychu/any-sdd/blob/v0.33.0/docs/guides/agents.md#waking-the-implementor), and those of `Webhook`s in the operator's [triggers page](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/triggers.md#webhook). For work with more than one step see [several steps](several-steps.md).
