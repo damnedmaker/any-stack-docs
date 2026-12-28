@@ -29,14 +29,14 @@ Several people and their agents reach one server each of any-rag, any-sdd or any
 
 | Server | One container | On Kubernetes | Logins and tenants |
 |---|---|---|---|
-| any-rag | [service](https://github.com/szymonrychu/any-rag/blob/main/docs/quickstart/service.md) | [chart](https://github.com/szymonrychu/any-rag/blob/main/docs/running/kubernetes.md) | [OIDC](https://github.com/szymonrychu/any-rag/blob/main/docs/guides/oidc-and-access.md) |
+| any-rag | [service](https://github.com/szymonrychu/any-rag/blob/main/docs/quickstart/service.md) | [chart](https://github.com/szymonrychu/any-rag/blob/main/docs/running/kubernetes.md) | [OIDC](https://github.com/szymonrychu/any-rag/blob/main/docs/guides/oidc-and-access.md), [tenants](https://github.com/szymonrychu/any-rag/blob/main/docs/guides/multitenancy.md) |
 | any-sdd | [service](https://github.com/szymonrychu/any-sdd/blob/main/docs/quickstart/service.md) | [chart](https://github.com/szymonrychu/any-sdd/blob/main/docs/running/kubernetes.md) | [OIDC](https://github.com/szymonrychu/any-sdd/blob/main/docs/guides/oidc-and-tenants.md) |
 | any-skills | [service](https://github.com/szymonrychu/any-skills/blob/main/docs/quickstart/service.md) | [chart](https://github.com/szymonrychu/any-skills/blob/main/docs/running/kubernetes.md) | [OIDC](https://github.com/szymonrychu/any-skills/blob/main/docs/guides/oidc-and-tenants.md) |
 
 - **Logins:** without OIDC there is no access control. Set it up before others reach the server.
 - **Database:** SQLite fits one replica. For several, use Postgres (with pgvector for any-rag).
 - **More replicas:** the charts of these three take a replica count with Postgres. any-rag can also run [web and worker processes apart](https://github.com/szymonrychu/any-rag/blob/main/docs/guides/operations.md).
-- **any-secrets:** it needs an OIDC issuer from the start and its chart [runs one replica](https://github.com/szymonrychu/any-secrets/blob/main/docs/quickstart/4-run-for-real.md), on Postgres or SQLite.
+- **any-secrets:** it needs an OIDC issuer from the start and its chart [runs one replica](https://github.com/szymonrychu/any-secrets/blob/main/charts/any-secrets/templates/deployment.yaml), on Postgres or SQLite.
 - **Several teams:** see [multitenancy](multitenancy.md), and pick tenant names before you write data.
 
 ## What moves from a laptop to a shared service
@@ -46,9 +46,9 @@ Several people and their agents reach one server each of any-rag, any-sdd or any
 | any-rag | documents with their meta and links, merged with `push`; or the whole database, into a new instance | with `push`: jobs and history | [migration](https://github.com/szymonrychu/any-rag/blob/main/docs/guides/migration.md), [sync](https://github.com/szymonrychu/any-rag/blob/main/docs/guides/sync.md) |
 | any-sdd | the whole database, by export and import | two databases do not merge | [migration](https://github.com/szymonrychu/any-sdd/blob/main/docs/guides/migration.md) |
 | any-skills | the whole database, or published skills one by one | one by one: drafts, versions and history | [migration](https://github.com/szymonrychu/any-skills/blob/main/docs/guides/migration.md) |
-| any-secrets | declared values, declared again; a SQLite file, to a SQLite deployment | SQLite to Postgres | [migration](https://github.com/szymonrychu/any-secrets/blob/main/docs/guides/migration.md) |
+| any-secrets | declared values, declared again; a SQLite file, with its master key and tenant names, to a SQLite deployment | SQLite to Postgres; two databases do not merge | [migration](https://github.com/szymonrychu/any-secrets/blob/main/docs/guides/migration.md) |
 
-For any-rag, any-sdd and any-skills, importing a whole database needs an empty target, or wipes every tenant in it. The same guides cover upgrades to a newer version.
+For any-rag, any-sdd and any-skills, import refuses a target that holds data, unless you pass `--replace`, which wipes every tenant in it. The same guides cover upgrades to a newer version.
 
 ## The whole set on Kubernetes
 

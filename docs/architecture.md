@@ -49,8 +49,7 @@ any-secrets `file_edit` answers with a curl command and a one-time link, as `mat
 | any-rag | Markdown documents, their index, links and labels | SQLite, or Postgres with pgvector |
 | any-sdd | Specs, documents, questions, approvals, tasks and history | SQLite or Postgres |
 | any-secrets | Secret values, sealed; the encrypted files stay in your git | SQLite or PostgreSQL; the keys in files you provide |
-
-any-skills serves skills to agents over MCP: [repository](https://github.com/szymonrychu/any-skills).
+| any-skills | Skills, their files, categories and published versions | SQLite or Postgres |
 
 ## What each part needs
 
@@ -61,6 +60,7 @@ any-skills serves skills to agents over MCP: [repository](https://github.com/szy
 | any-rag | Nothing more on a laptop (the built-in model is downloaded once); for a shared service an OIDC provider and Postgres with pgvector | [ways to run it](https://github.com/szymonrychu/any-rag/blob/main/docs/running/README.md) |
 | any-sdd | Nothing more on a laptop; for a team an OIDC provider and Postgres | [ways to run it](https://github.com/szymonrychu/any-sdd/blob/main/docs/running/README.md) |
 | any-secrets | An OIDC issuer, TLS, a master key, age keys, a PGP public key, SOPS YAML files | [running it for real](https://github.com/szymonrychu/any-secrets/blob/main/docs/quickstart/4-run-for-real.md) |
+| any-skills | Nothing more on a laptop; for a team an OIDC provider and Postgres | [ways to run it](https://github.com/szymonrychu/any-skills/blob/main/docs/running/README.md) |
 
 OIDC is the login standard of most identity providers. [SOPS](https://github.com/getsops/sops) encrypts the values of a YAML file, and age is the kind of key it uses here.
 
@@ -71,6 +71,7 @@ OIDC is the login standard of most identity providers. [SOPS](https://github.com
 | any-rag | Yes | any-sdd pushes its specs into it |
 | any-sdd | Yes | Text search over specs needs any-rag |
 | any-secrets | Yes | |
+| any-skills | Yes | |
 | Session operator | Yes | Sessions get tools from any MCP server, these or others |
 | Matrix connector | No: it needs the session operator | |
 

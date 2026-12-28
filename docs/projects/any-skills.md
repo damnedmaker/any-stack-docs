@@ -18,7 +18,7 @@ and a web UI, and it can import skills from public GitHub repositories.
 
 ## For whom
 
-People and teams whose agents should work from the same, reviewed instructions.
+People and teams whose agents should work from the same, published instructions.
 
 ## When not to use it
 
