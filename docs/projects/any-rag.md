@@ -3,6 +3,13 @@
 Your coding agents search the notes, specs and decisions you wrote in Markdown, and cite the lines
 they used.
 
+## Start here
+
+- Quick start: [one folder on a laptop](https://github.com/szymonrychu/any-rag/blob/main/docs/quickstart/local-cli.md)
+- Deploy: [one container](https://github.com/szymonrychu/any-rag/blob/main/docs/quickstart/service.md), [Kubernetes](https://github.com/szymonrychu/any-rag/blob/main/docs/running/kubernetes.md)
+- Upgrade and move data: [migration](https://github.com/szymonrychu/any-rag/blob/main/docs/guides/migration.md)
+- Tenants: [multitenancy](https://github.com/szymonrychu/any-rag/blob/main/docs/guides/multitenancy.md)
+
 ## What it does
 
 What was decided often sits in files that an agent does not read, or reads whole. any-rag splits

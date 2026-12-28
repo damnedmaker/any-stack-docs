@@ -83,4 +83,4 @@ See the operator's [limits](https://github.com/szymonrychu/any-agents-session-op
 
 If teams must not share any of this, run separate instances with separate databases.
 
-Next: [adoption paths](adoption.md).
+Next: [start small, go big](adoption.md).

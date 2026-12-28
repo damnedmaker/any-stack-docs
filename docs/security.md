@@ -116,4 +116,4 @@ any-secrets protects against accidents and leaks into transcripts, **not against
 
 Go through the [hardening checklist](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/hardening.md), which the operator repository owns. It does not remove the limits above and does not make the project more than alpha.
 
-Next: [adoption paths](adoption.md).
+Next: [start small, go big](adoption.md).
