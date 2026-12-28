@@ -1,7 +1,8 @@
 """Checks every ```yaml block in docs/ as Kubernetes manifests against the CRDs that
-scripts/fetch.sh pins. Unknown fields fail. Core kinds (apiVersion v1, a Secret for
-example) are not schema checked and are named as such. CEL rules of the CRDs and
-whether named objects exist are not checked."""
+scripts/fetch.sh pins. Unknown fields fail, and so does a manifest without a name. Core
+kinds (apiVersion v1, a Secret for example) are not schema checked and are named as such.
+CEL rules of the CRDs and whether named objects exist are not checked. A line with an
+any-agents.io apiVersion outside a checked block fails."""
 
 import json
 import pathlib
@@ -12,7 +13,8 @@ import tempfile
 
 GROUP = "any-agents.io"
 FETCH = pathlib.Path(__file__).resolve().parent / "fetch.sh"
-FENCE = re.compile(r"\s*(`{3,}|~{3,})\s*([^\s`{]*)")
+FENCE = re.compile(r" {0,3}(`{3,}|~{3,})\s*([^\s`{]*)")
+UNCHECKED = re.compile(r"""apiVersion:\s*["']?any-agents\.io""")
 METADATA = {
     "type": "object",
     "additionalProperties": False,
@@ -110,8 +112,12 @@ def block(where, content, kinds, directory):
     for document in found:
         document = document if isinstance(document, dict) else {}
         version, kind = str(document.get("apiVersion", "")), str(document.get("kind", ""))
+        metadata = document.get("metadata")
+        metadata = metadata if isinstance(metadata, dict) else {}
         if not version or not kind:
             errors.append(f"{where}: not a manifest: apiVersion or kind missing")
+        elif not (metadata.get("name") or metadata.get("generateName")):
+            errors.append(f"{where}: {kind}: metadata.name missing")
         elif version == "v1" and kind not in kinds:
             skipped.append(kind)
         elif version.split("/")[0] != GROUP or kind not in kinds:
@@ -138,11 +144,16 @@ def block(where, content, kinds, directory):
 def check(root, kinds, directory):
     errors, skipped, checked = [], [], 0
     for path in sorted((root / "docs").rglob("*.md")):
-        for line, content in blocks(path.read_text()):
+        text, inside = path.read_text(), set()
+        for line, content in blocks(text):
+            inside.update(range(line + 1, line + 1 + (content or "").count("\n")))
             found = block(f"{path}:{line}", content, kinds, directory)
             errors += found[0]
             skipped += [f"{path}:{line}: {kind}" for kind in found[1]]
             checked += found[2]
+        for number, line in enumerate(text.splitlines(), 1):
+            if number not in inside and UNCHECKED.search(line):
+                errors.append(f"{path}:{number}: any-agents.io manifest outside a checked ```yaml block")
     return errors, skipped, checked
 
 

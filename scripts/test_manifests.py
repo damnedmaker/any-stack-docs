@@ -36,13 +36,14 @@ class Manifests(unittest.TestCase):
         self.assertEqual(self.page(ROOM), ([], [], 1))
 
     def test_core_kind_is_reported_as_not_checked(self):
-        errors, skipped, checked = self.page(f"{ROOM}---\napiVersion: v1\nkind: Secret\nnoSuchField: 1\n")
+        errors, skipped, checked = self.page(f"{ROOM}---\napiVersion: v1\nkind: Secret\nmetadata: {{name: s}}\nnoSuchField: 1\n")
         self.assertEqual((errors, checked), ([], 1))
         self.assertIn("a.md:3: Secret", skipped[0])
 
     def test_bad_manifests_fail(self):
         cases = {
             "unknown field": (ROOM + "  noSuchField: 1\n", "noSuchField"),
+            "no name": (ROOM.replace("name: r, ", ""), "metadata.name"),
             "unknown metadata field": (ROOM.replace("namespace:", "nmespace:"), "nmespace"),
             "missing field": (ROOM.replace("  poolRef: p\n", ""), "poolRef"),
             "bad value": (ROOM + "  trigger: Sometimes\n", "trigger"),
@@ -57,6 +58,25 @@ class Manifests(unittest.TestCase):
         for name, (content, message) in cases.items():
             with self.subTest(name):
                 self.assertIn(message, "\n".join(self.page(content)[0]))
+
+    def test_manifest_outside_a_checked_block_fails(self):
+        line = "apiVersion: any-agents.io/v1alpha1\n"
+        cases = {
+            "other language": f"```text\n{line}```\n",
+            "braces": f"``` {{.yaml}}\n{line}```\n",
+            "blockquote": f"> ```yaml\n> {line}> ```\n",
+            "list marker line": f"- ```yaml\n  {line}  ```\n",
+            "indented code": f"    ```yaml\n    {line}    ```\n",
+        }
+        for name, content in cases.items():
+            with self.subTest(name):
+                tmp = tempfile.TemporaryDirectory()
+                self.addCleanup(tmp.cleanup)
+                root = pathlib.Path(tmp.name)
+                (root / "docs").mkdir()
+                (root / "docs" / "a.md").write_text(content)
+                self.assertIn("outside a checked", "".join(manifests.check(root, self.kinds, self.directory)[0]))
+        self.assertEqual(list(manifests.blocks("    ```\n\n```yaml\na: 1\n```\n")), [(3, "a: 1\n")])
 
     def test_other_fences_are_seen(self):
         self.assertIn("noSuchField", "".join(self.page(ROOM + "  noSuchField: 1\n", "~~~")[0]))

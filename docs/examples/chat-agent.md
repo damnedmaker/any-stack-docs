@@ -84,6 +84,7 @@ spec:
 - Encrypted rooms are not supported, so the homeserver can read the messages.
 - The history of a run can be read by whoever reaches the operator's API: see the [security model](../security.md#person-to-agent).
 - `maxSessions: 1` is enough for one room only.
+- The command filters are partial: with `@` commands off a bare name such as `@Makefile` is still attached, and with `!` commands off `!` is not checked: see the connector's [limits](https://github.com/szymonrychu/any-agents-matrix-connector/blob/v0.7.1/docs/limits.md#what-protects-you-and-what-does-not).
 
 ## Next
 
