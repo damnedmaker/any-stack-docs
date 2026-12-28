@@ -78,7 +78,7 @@ See the operator's [limits](https://github.com/szymonrychu/any-agents-session-op
 - The separation is done by the server's own queries. any-rag, any-sdd and any-skills do not encrypt stored content, so whoever reads the database or a full backup reads every tenant.
 - any-secrets seals values with a key per tenant, wrapped by one master key. Whoever has the database and the master key reads every tenant. The files it encrypts, of all tenants, also open with every key in `sops.pgp_public_keys`.
 - Local commands of any-rag, any-sdd and any-skills open the database themselves and are not held to the grants.
-- Removing a tenant from the config keeps its rows in all four servers. Only any-skills has a command that purges them, `admin tenant-purge`.
+- Removing a tenant from the config keeps its rows, except that any-secrets deletes the secrets declared in its dict file once they leave that file. Only any-skills has a command that purges the rest, `admin tenant-purge`.
 - any-sdd serves `/metrics`, with tenant names as labels, without a token on its views listener (`views.listen`). Keep that port away from teams.
 
 If teams must not share any of this, run separate instances with separate databases.
