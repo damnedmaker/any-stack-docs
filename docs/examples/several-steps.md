@@ -7,7 +7,7 @@ The [session operator](../projects/session-operator.md) has no pipeline object. 
 A person approves a spec and a session starts: [approval starts the work](approval-starts-work.md). The session reads the spec's tasks and works through them.
 
 - The order of the steps is in the tasks and their dependencies in any-sdd, and the agent follows it.
-- A person is in the loop at the approval and at each open question.
+- A person is in the loop at the approval.
 - If the session ends halfway, a new one starts only when a later change of the spec wakes the agent.
 
 ## Planners and reviewers in a room
@@ -17,6 +17,7 @@ A planner session starts reviewer sessions and gets their answers as messages. T
 - The planner is the engine. It decides what runs next, from the messages it gets.
 - A reviewer answers only if it sends a message. The planner gets no notice when a reviewer ends without one.
 - A reply is text. Nothing checks its shape.
+- A planner that is idle longer than its `idleTimeout` (1h by default) ends, and a later answer of a reviewer is refused with `not_found`.
 - `session_start` lets the planner start work with the rights of any pool it can name.
 
 ## An engine of your own
@@ -29,7 +30,7 @@ curl -sS -H @<(printf 'Authorization: Bearer %s\n' "$POOL_TOKEN") "$API/v1/messa
 ```
 
 - The answer is 202 and does not wait for the work. `id` is yours, and a repeat stores nothing and answers `duplicate: true`.
-- The result of a turn is the text of its `turn.completed` event, from `GET /v1/events`, or from the history after the session ended.
+- The result of a turn is the text of its `turn.completed` event, from `GET /v1/events`. After the session ended, read the history: its default short view leaves that text out, and the answer is in the last `agent.message`.
 - The engine reads the text, decides whether the step passed and sends the next message.
 
 ## What is missing

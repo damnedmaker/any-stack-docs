@@ -25,6 +25,7 @@ any-sdd sends a JSON body with `tenant`, `agent`, `session`, `group`, `text` and
 
 - The operator is installed with a `sessions` namespace and the Secret `claude-login` in it, as in its [install guide](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.20.0/docs/install.md). Its chart values have `webhook.enabled: true` and `serviceNamespaces` lists `sdd`. With `networkPolicy.enabled`, `webhook.enabled` is not enough: `networkPolicy.webhookIngressFrom` must admit the any-sdd pods.
 - any-sdd is installed in the namespace `sdd` with [OIDC logins](https://github.com/szymonrychu/any-sdd/blob/v0.33.0/docs/guides/oidc-and-tenants.md). The sessions log in with a client of their own, here `any-sdd-agent`, whose group may read and write in the tenant and may not approve.
+- The access token of that client has the audience any-sdd expects, the claim `typ` equal to `Bearer`, the groups claim and an `azp` that matches the client in `agent_clients`. Without that `azp` match any-sdd ignores the agent and session headers.
 - One random token is in the Secret `sdd-wake` (key `token`) of both `sdd` and `sessions`. The secret of the OIDC client is in the Secret `sdd-client` (key `secret`) of `sessions`.
 
 ## The manifests
@@ -132,6 +133,7 @@ config:
 ```
 
 - The `worker` role runs the dispatcher.
+- The `ui` role also needs `auth.oidc.client_id` and `ui.session_key`.
 - `agent_clients` names the clients that act for an agent. any-sdd then reads the agent from `X-Any-Sdd-Agent`, and `notify.start` is refused without it.
 - With `sessionHeaders: true` the operator sends the session's name as `X-Aaso-Session`, and `agent_session_header` makes any-sdd read it there.
 - `default` under `wake_agents` is the tenant name. The agent name has the form `<namespace>/<name>` and must be the same in the header, both filters and both `notify` maps. It does not have to name an `Agent` object.
@@ -147,7 +149,8 @@ config:
 
 - The approval is a trigger, not a gate on the session. What the session may do is set by its Agent and by the roles of its client, not by the spec.
 - The start prompt asks the agent to work only an approved spec. That is text, and nothing checks it.
-- The token proves that the sender holds the token. Whoever has it can post any text to these paths.
+- An agent with write rights can decide an open decision itself once it started a task of the spec.
+- The token proves that the sender holds the token. Whoever has it can post any text to these paths, and through `/wake` into any living session of any pool in the namespace: the filter only checks `body.agent`, which the sender sets.
 - The text of the spec's updates goes into the prompt. Everyone who can write in the spec can put words there.
 - A 202 means stored, not done. any-sdd does not learn whether the session did the work.
 - A `/wake` that the filter refuses also gets 202, so any-sdd counts it as delivered.
