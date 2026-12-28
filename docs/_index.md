@@ -42,5 +42,6 @@ The [adoption paths](adoption.md) show how to grow from one of these to the whol
 - [Architecture](architecture.md): how the parts fit, what each stores and needs
 - [A change from idea to merge](walkthrough.md): one walk through all parts
 - [Security model](security.md): what is stopped and what is not
+- [Multitenancy](multitenancy.md): several teams on one install, and where that ends
 - [Adoption paths](adoption.md)
 - [Comparisons](compare/_index.md): [kagent](compare/kagent.md), [other RAG tools](compare/rag.md), [spec-driven development](compare/spec-driven.md)
