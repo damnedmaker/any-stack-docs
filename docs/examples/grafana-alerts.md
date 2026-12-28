@@ -17,10 +17,9 @@ These manifests and commands were not run end to end. CI only checks the manifes
 ```sh
 token=$(openssl rand -hex 32)
 read -rsp 'Grafana service account token: ' grafana_token; echo
-kubectl -n sessions create secret generic grafana-mcp --from-literal=token="$token"
-kubectl -n tools create secret generic grafana-mcp \
-  --from-literal=MCP_GRAFANA_SERVER_TOKEN="$token" \
-  --from-literal=GRAFANA_SERVICE_ACCOUNT_TOKEN="$grafana_token"
+printf %s "$token" | kubectl -n sessions create secret generic grafana-mcp --from-file=token=/dev/stdin
+printf 'MCP_GRAFANA_SERVER_TOKEN=%s\nGRAFANA_SERVICE_ACCOUNT_TOKEN=%s\n' "$token" "$grafana_token" |
+  kubectl -n tools create secret generic grafana-mcp --from-env-file=/dev/stdin
 kubectl -n tools create deployment grafana-mcp --image=grafana/mcp-grafana:2.10.0 --port=8000 -- \
   /app/mcp-grafana -t streamable-http --address 0.0.0.0:8000 --disable-write \
   --allowed-hosts grafana-mcp.tools.svc.cluster.local:8000
@@ -117,12 +116,12 @@ In Grafana, add a contact point of type "Webhook". Its URL is the `status.url` o
 
 - The filter passes firing notifications only. Others are logged as `filtered` and start nothing.
 - `reuse: true` sends a later notification to the living Session with `followupPrompt`, without a new slot.
-- The agent gets the listed tools. The server's token stays in the MCP gateway, outside the session pod.
+- Of the Grafana server the agent gets only the listed tools. The server's token stays in the MCP gateway, outside the session pod.
 - The example gives the agent nowhere to send its finding. Read it in the Session's [history](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.20.0/docs/history.md).
 
 ## What it does not enforce
 
-- One Webhook has one Session, so unrelated alerts share one conversation until it ends. `key` is static text, so one Session per alert or alert group is not possible.
+- With `reuse: true` one Webhook has one Session, so unrelated alerts share one conversation until it ends. `reuse: false` starts a new Session for each notification, repeats included. A Session kept per alert group is not possible, because `key` is static text.
 - A notification Grafana repeats is one more message: no `id` is set.
 - Alert names, labels and annotations, and the log lines the agent reads, are untrusted input. "Data, not instructions" is text in a prompt, not a control. Claude Code also adds a file named as `@path` in that text to the conversation.
 - `allowedTools` limits tools, not data: the agent can query whatever the service account may read, secrets and personal data in logs included.

@@ -13,7 +13,7 @@ It follows the operator's [examples/dream.yaml](https://github.com/szymonrychu/a
 - any-rag 0.28.3 runs as a release `any-rag` in the namespace `tools`, with OIDC: its [Kubernetes guide](https://github.com/szymonrychu/any-rag/blob/v0.28.3/docs/running/kubernetes.md).
 - Your identity provider has a client for the agent with the client credentials grant. Its access token carries the audience of any-rag, the claim `typ` equal to `Bearer` and a group `note-writers`: see [OIDC and access](https://github.com/szymonrychu/any-rag/blob/v0.28.3/docs/guides/oidc-and-access.md). Its secret is in the Secret `notes-mcp` of `sessions`, key `clientSecret`.
 
-The collection and who may use it are any-rag chart values. Merge these into yours:
+The collection and who may use it are any-rag chart values. Helm replaces lists, so add these entries to the `collections` and `access.rules` you already have. The first matching rule wins.
 
 ```sh
 cat > notes-values.yaml <<'VALUES'
@@ -115,6 +115,7 @@ spec:
 ## What it does not enforce
 
 - One login of the data MCP server reads all pools. Only the prompt can keep a dream to one pool; `allowedTools` limits tools, not pools.
+- The static token of that server can also delete sessions and history. Only `allowedTools` keeps the dream to reading.
 - The dream must run more often than the `historyHours` of the pools it reads (72 by default), or it misses runs.
 - A run that finds no free slot, or comes while the operator is down, is dropped unless the `Schedule` sets `queueMissed: true`.
 - What the dream reads was written by others. The warning in the prompt is not a control, and an instruction planted in a run can end up in a note that a later reader trusts.
