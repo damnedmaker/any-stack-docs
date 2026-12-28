@@ -133,7 +133,7 @@ config:
 ```
 
 - The `worker` role runs the dispatcher.
-- The `ui` role also needs `auth.oidc.client_id` and `ui.session_key`.
+- The `ui` role also needs `config.auth.oidc.client_id` and a session key of at least 32 characters, from a Secret named in `secretEnv.uiSessionKey`.
 - `agent_clients` names the clients that act for an agent. any-sdd then reads the agent from `X-Any-Sdd-Agent`, and `notify.start` is refused without it.
 - With `sessionHeaders: true` the operator sends the session's name as `X-Aaso-Session`, and `agent_session_header` makes any-sdd read it there.
 - `default` under `wake_agents` is the tenant name. The agent name has the form `<namespace>/<name>` and must be the same in the header, both filters and both `notify` maps. It does not have to name an `Agent` object.

@@ -30,7 +30,7 @@ curl -sS -H @<(printf 'Authorization: Bearer %s\n' "$POOL_TOKEN") "$API/v1/messa
 ```
 
 - The answer is 202 and does not wait for the work. `id` is yours, and a repeat stores nothing and answers `duplicate: true`.
-- The result of a turn is the text of its `turn.completed` event, from `GET /v1/events`. After the session ended, read the history: its default short view leaves that text out, and the answer is in the last `agent.message`.
+- The result of a turn is the text of its `turn.completed` event, from `GET /v1/events`. After the session ended, read the history with `view=full`, which has the same `turn.completed` event; the default short view leaves its text out and cuts messages at 4096 bytes.
 - The engine reads the text, decides whether the step passed and sends the next message.
 
 ## What is missing
