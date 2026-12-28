@@ -1,7 +1,9 @@
 [tools]
 hugo = "0.173.0"
+kubeconform = "0.8.0"
 python = "3.12.16"
 shellcheck = "0.12.0"
+yq = "4.55.1"
 
 [tasks.lint]
 description = "Run shellcheck on the scripts"
@@ -12,8 +14,11 @@ description = "Test the checks on bad input"
 run = "python3 -B -m unittest discover -s scripts -p 'test_*.py'"
 
 [tasks.check]
-description = "Check the Markdown and the other sources (ANY_DOCS_DENYLIST names a private word list)"
-run = "python3 -B scripts/check.py"
+description = "Check the Markdown, the other sources and the manifests in docs/ (ANY_DOCS_DENYLIST names a private word list)"
+run = """
+python3 -B scripts/check.py
+python3 -B scripts/manifests.py
+"""
 
 [tasks.build]
 description = "Fetch the pinned pictures, build the site into public/ and check its links"

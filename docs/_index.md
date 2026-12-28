@@ -44,4 +44,5 @@ The [adoption paths](adoption.md) show how to grow from one of these to the whol
 - [Security model](security.md): what is stopped and what is not
 - [Multitenancy](multitenancy.md): several teams on one install, and where that ends
 - [Adoption paths](adoption.md)
+- [Examples](examples/_index.md): manifests to start from
 - [Comparisons](compare/_index.md): [kagent](compare/kagent.md), [other RAG tools](compare/rag.md), [spec-driven development](compare/spec-driven.md)
