@@ -13,6 +13,10 @@ This repository is public: no secrets, internal hostnames or private names.
   Never copy a picture into this repository.
 - `docs/compare/`: each page has a `Checked on YYYY-MM-DD, against version X`
   line and a link in every table row.
+- `docs/examples/`: every ```yaml block in `docs/` is a Kubernetes manifest and
+  `scripts/manifests.py` checks it against the operator and connector CRDs pinned
+  in `scripts/fetch.sh`. Core kinds are not schema checked; CEL rules are not
+  checked. Write other YAML, a fragment too, in a block of another language.
 - `layouts/`, `static/`, `hugo.toml`: the Hugo templates and style.
 - `scripts/`: fetch, checks and their tests.
 
@@ -20,7 +24,7 @@ This repository is public: no secrets, internal hostnames or private names.
 
     mise run lint         # shellcheck
     mise run test         # the checks fail on bad input
-    mise run check        # sources; ANY_DOCS_DENYLIST names a private word list
+    mise run check        # sources and manifests; ANY_DOCS_DENYLIST names a private word list
     mise run build        # fetch pictures, build public/, check links and pictures
 
 ## Deploy

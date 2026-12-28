@@ -2,7 +2,7 @@
 
 Run coding agents on your own Kubernetes: they plan in the open, remember what was decided, and work without seeing your credentials.
 
-This repository holds the pages about the any projects as a family. It is for architects and DevOps engineers who want to know how the parts fit, what the trust model is and where it ends. It holds no code and no settings: those are in each project's repository. All projects are young and the session operator is alpha, so this is not for you if you need an API that will not change. Credential isolation has [limits](docs/security.md).
+This repository holds the pages about the any projects as a family. It is for architects and DevOps engineers who want to know how the parts fit, what the trust model is and where it ends. The code and the full settings are in each project's repository; here are only the pages, example manifests and the scripts that check them. All projects are young and the session operator is alpha, so this is not for you if you need an API that will not change. Credential isolation has [limits](docs/security.md).
 
 ## Pages
 
@@ -11,6 +11,7 @@ This repository holds the pages about the any projects as a family. It is for ar
 - [A change from idea to merge](docs/walkthrough.md)
 - [Security model](docs/security.md)
 - [Adoption paths](docs/adoption.md)
+- [Examples](docs/examples/_index.md): [chat agent](docs/examples/chat-agent.md)
 - [Comparisons](docs/compare/_index.md): [kagent](docs/compare/kagent.md), [RAG](docs/compare/rag.md), [spec-driven development](docs/compare/spec-driven.md)
 
 ## The projects

@@ -43,4 +43,5 @@ The [adoption paths](adoption.md) show how to grow from one of these to the whol
 - [A change from idea to merge](walkthrough.md): one walk through all parts
 - [Security model](security.md): what is stopped and what is not
 - [Adoption paths](adoption.md)
+- [Examples](examples/_index.md): manifests to start from
 - [Comparisons](compare/_index.md): [kagent](compare/kagent.md), [other RAG tools](compare/rag.md), [spec-driven development](compare/spec-driven.md)
