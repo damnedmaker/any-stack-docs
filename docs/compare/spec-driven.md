@@ -1,6 +1,6 @@
 # GitHub Spec Kit and any-sdd
 
-Checked on 2026-12-27, against version 1.5.1 of GitHub Spec Kit. Ours is [any-sdd](../projects/any-sdd.md), version 0.33.0.
+Checked on 2026-12-27, against version 1.5.1 of GitHub Spec Kit. Ours is [any-sdd](../projects/any-sdd.md).
 
 Both make an agent write down what to build before it builds it. [Spec Kit](https://github.com/github/spec-kit/blob/v1.5.1/README.md) gives your coding agent commands that write files into your project. any-sdd is a service with a database that agents and people share.
 

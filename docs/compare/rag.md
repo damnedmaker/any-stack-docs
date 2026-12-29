@@ -1,6 +1,6 @@
 # RAGFlow, Onyx, LightRAG and any-rag
 
-Checked on 2026-12-27, against version 1.1.0 of RAGFlow, 6.0.1 of Onyx and 1.5.8 of LightRAG. Ours is [any-rag](../projects/any-rag.md), version 0.28.3.
+Checked on 2026-12-27, against version 1.1.0 of RAGFlow, 6.0.1 of Onyx and 1.5.8 of LightRAG. Ours is [any-rag](../projects/any-rag.md).
 
 All four let a model look things up in your documents. The other three are larger systems that read many formats and write answers. any-rag is a small search service: it reads Markdown and returns passages with their source.
 
