@@ -8,7 +8,7 @@
   <canvas aria-hidden="true"></canvas>
   <p>{{ partial "title.html" . }}</p>
   <h1>{{ replaceRE `^<p>|</p>$` "" $lead | safeHTML }}</h1>
-  <p class="links"><a href="#text">Overview</a> <a href="https://github.com/szymonrychu">GitHub</a></p>
+  <p class="links"><a href="#text">First step</a> <a href="https://github.com/damnedmaker">GitHub</a></p>
 </header>
 <main id="text">
   {{ $body | safeHTML }}
