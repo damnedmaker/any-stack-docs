@@ -1,0 +1,8 @@
+# {{ partial "title.html" . }}
+
+> {{ index (split (replaceRE `^# .*\n+` "" .RawContent) "\n\n") 0 | replaceRE `\n` " " }}
+
+## Pages
+
+{{ range sort .Site.Pages "RelPermalink" }}- [{{ partial "title.html" . }}]({{ (.OutputFormats.Get "markdown").Permalink }})
+{{ end -}}

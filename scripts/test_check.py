@@ -52,8 +52,31 @@ class Checks(unittest.TestCase):
         self.assertIn("denied word", errors)
         self.assertNotIn("hidden-word", errors.lower().replace(tempfile.gettempdir(), ""))
 
+    def built(self, files):
+        """A built site: the Markdown files and llms.txt that its pages need."""
+        pages = [n[: -len(".html")] + ".md" for n in files if n.endswith("index.html") and not n.startswith("demo/")]
+        llms = "".join(f"[p](/{n})\n" for n in pages)
+        return self.tree({**dict.fromkeys(pages, ""), "llms.txt": llms, **files})
+
+    def test_markdown(self):
+        files = {"index.html": "", "b/index.html": '<h2 id="t">t</h2>'}
+        own = f"https://{check.HOST}"
+        ok = f"[b]({own}/b/index.md#t) [x](https://example.com)\n\n```\n[c](/none)\n```\n"
+        self.assertEqual(check.site(self.built({**files, "index.md": ok}), []), [])
+        for message, extra in {
+            "index.md: broken link: /none": {"index.md": "[n](/none)"},
+            "index.md: broken anchor": {"index.md": f"[n]({own}/b/index.md#none)"},
+            "llms.txt: broken link": {"llms.txt": "[i](/index.md) [b](/b/index.md) [n](/none.md)"},
+            "does not list": {"llms.txt": "[i](/index.md)"},
+        }.items():
+            with self.subTest(message):
+                self.assertIn(message, "\n".join(check.site(self.built({**files, **extra}), [])))
+        errors = "\n".join(check.site(self.tree({"index.html": ""}), []))
+        self.assertIn("index.md: missing", errors)
+        self.assertIn("llms.txt: missing", errors)
+
     def test_denied_word_in_a_picture(self):
-        public = self.tree({"index.html": "", "a.svg": "<text>Hidden-Word \u2192</text>"})
+        public = self.built({"index.html": "", "a.svg": "<text>Hidden-Word \u2192</text>"})
         errors = check.site(public, ["hidden-word"])
         self.assertEqual(len(errors), 1)
         self.assertIn("a.svg:1: denied word", errors[0])
@@ -63,10 +86,10 @@ class Checks(unittest.TestCase):
 
     def test_site(self):
         ok = '<a href="/b/#t">b</a> <a href="https://example.com">x</a>'
-        self.assertEqual(check.site(self.tree({"index.html": ok, "b/index.html": '<h2 id="t">t</h2>'}), []), [])
+        self.assertEqual(check.site(self.built({"index.html": ok, "b/index.html": '<h2 id="t">t</h2>'}), []), [])
         own = f"https://{check.HOST}"
         absolute = f'<a href="{own}">s</a> <a href="{own}/b/#t">b</a>'
-        self.assertEqual(check.site(self.tree({"index.html": absolute, "b/index.html": '<h2 id="t">t</h2>'}), []), [])
+        self.assertEqual(check.site(self.built({"index.html": absolute, "b/index.html": '<h2 id="t">t</h2>'}), []), [])
         for message, html in {
             "broken link": '<a href="/missing/">m</a>',
             "broken link or missing picture: /gone/": f'<a href="{own}/gone/">g</a>',
@@ -75,22 +98,22 @@ class Checks(unittest.TestCase):
             "another host": '<img src="https://example.com/a.png">',
         }.items():
             with self.subTest(message):
-                self.assertIn(message, "\n".join(check.site(self.tree({"index.html": html}), [])))
+                self.assertIn(message, "\n".join(check.site(self.built({"index.html": html}), [])))
 
     def test_review_page_files(self):
         ok = {"index.html": "", "demo/static/app.css": 'a { src: url("f.woff2") }', "demo/static/a.js": "// x"}
-        self.assertEqual(check.site(self.tree(ok), []), [])
+        self.assertEqual(check.site(self.built(ok), []), [])
         for name, text in {
             "demo/static/app.css": "a { background: url(//example.com/a.png) }",
             "demo/static/a.js": 'fetch("https://example.com")',
         }.items():
             with self.subTest(name):
-                errors = check.site(self.tree({**ok, name: text}), [])
+                errors = check.site(self.built({**ok, name: text}), [])
                 self.assertIn(f"{name}: refers to another host", "\n".join(errors))
 
     def test_start_page(self):
         script = '<script src="/hero.js"></script>'
-        self.assertEqual(check.site(self.tree({"index.html": script, "hero.js": "// x"}), []), [])
+        self.assertEqual(check.site(self.built({"index.html": script, "hero.js": "// x"}), []), [])
         noise = random.Random(0).randbytes(6000).hex()
         for message, files in {
             "only the start page": {"index.html": "", "a/index.html": script, "hero.js": ""},
@@ -103,7 +126,7 @@ class Checks(unittest.TestCase):
             "100 kB": {"index.html": "x" * 100_001},
         }.items():
             with self.subTest(message):
-                self.assertIn(message, "\n".join(check.site(self.tree(files), [])))
+                self.assertIn(message, "\n".join(check.site(self.built(files), [])))
 
 
 if __name__ == "__main__":

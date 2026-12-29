@@ -23,6 +23,9 @@ PUNCTUATION = re.compile("[\u2013-\u2015\u2018-\u201f\u2190-\u21ff\u27f0-\u27ff\
 REMOTE = re.compile(r"(https?:|[\"'(]//\w|@import)")
 # A claim may be wrapped onto the next line.
 CLAIMS = re.compile(r"\b(stable|production[-\s]+ready|secure\s+by\s+default)\b", re.I)
+# Markdown: the address of a link or picture, and the code that holds none.
+LINK = re.compile(r"\]\(([^)\s]+)\)")
+CODE = re.compile(r"^(```|~~~).*?^\1|`[^`\n]+`", re.M | re.S)
 CHECKED = re.compile(r"Checked on (\d{4}-\d{2}-\d{2}), against version \S+")
 # The first line of a block that ends a table.
 BLOCK = re.compile(r"\s*($|#|>|```|~~~|[-*+] |\d+\. )")
@@ -195,6 +198,38 @@ def start_page(public, pages):
     return errors
 
 
+def markdown(public, pages, deny):
+    """Every page has its Markdown file, llms.txt lists them all, and the links
+    of both lead somewhere."""
+    errors = []
+    llms = public / "llms.txt"
+    listed = set()
+    sources = {p.with_suffix(".md") for p in pages if p.name == "index.html"}
+    sources = {p for p in sources if not p.is_relative_to(public / "demo")}
+    errors += [f"{p}: missing" for p in sorted(sources | {llms}) if not p.is_file()]
+    for path in sorted(p for p in sources | {llms} if p.is_file()):
+        errors += lines(path, deny)
+        text = CODE.sub("", path.read_text())
+        for link in (own(x) for x in LINK.findall(text)):
+            url = urlsplit(link)
+            if url.scheme or url.netloc:
+                continue
+            here = "/" + path.relative_to(public).as_posix()
+            target = public / unquote(urlsplit(urljoin(here, link)).path).lstrip("/")
+            if target.is_dir():
+                target = target / "index.html"
+            if path == llms:
+                listed.add(target)
+            html = pages.get(target.with_suffix(".html"))
+            if not target.is_file():
+                errors.append(f"{path}: broken link: {link}")
+            elif url.fragment and html and unquote(url.fragment) not in html.ids:
+                errors.append(f"{path}: broken anchor: {link}")
+    if llms.is_file():
+        errors += [f"{llms}: does not list {p}" for p in sorted(sources - listed)]
+    return errors
+
+
 def site(public, deny):
     errors = []
     pages = {p: Page(p.read_text()) for p in sorted(public.rglob("*.html"))}
@@ -223,7 +258,7 @@ def site(public, deny):
     for path in sorted(public.glob("demo/**/*")):
         if path.suffix in (".css", ".js") and REMOTE.search(path.read_text(errors="replace")):
             errors.append(f"{path}: refers to another host")
-    return errors + start_page(public, pages)
+    return errors + markdown(public, pages, deny) + start_page(public, pages)
 
 
 def main(argv):

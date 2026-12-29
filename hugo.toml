@@ -7,3 +7,14 @@ disableHugoGeneratorInject = true
 # The typographer would turn quotes and dashes into the characters the checks reject.
 [markup.goldmark.extensions]
 typographer = false
+
+# Every page also as Markdown (index.md next to its index.html), and llms.txt.
+[outputs]
+home = ["html", "markdown", "llms"]
+section = ["html", "markdown"]
+page = ["html", "markdown"]
+
+[outputFormats.llms]
+mediaType = "text/plain"
+baseName = "llms"
+isPlainText = true

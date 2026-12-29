@@ -23,7 +23,8 @@ This repository is public: no secrets, internal hostnames or private names.
   not schema checked; CEL rules are not checked. Other YAML, a fragment too, goes
   in a block of another language, without an `any-agents.io` apiVersion: such a
   line outside a checked block fails.
-- `layouts/`, `static/`, `hugo.toml`: the Hugo templates and style.
+- `layouts/`, `static/`, `hugo.toml`: the Hugo templates and style. Each page is
+  also built as `index.md` next to its `index.html`, and `llms.txt` lists them all.
 - `scripts/`: fetch, checks and their tests.
 
 ## Commands
