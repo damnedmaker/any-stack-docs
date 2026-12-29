@@ -11,6 +11,9 @@ This repository is public: no secrets, internal hostnames or private names.
 - `images.lock`: the pictures, as `repository commit file`. Write one in a page as
   `![alt](https://raw.githubusercontent.com/szymonrychu/<repo>/<commit>/docs/images/<file>)`.
   Never copy a picture into this repository.
+- `images.lock` also pins any-sdd's read-only review page (`demo/`) at a release
+  commit: move it to the newest any-sdd release when you move the pin. The link to
+  `/demo/index.html` in a page becomes a preview of it.
 - `docs/compare/`: each page has a `Checked on YYYY-MM-DD, against version X`
   line and a link in every table row.
 - `docs/examples/`: every fenced ```yaml or ```yml block in `docs/` is a

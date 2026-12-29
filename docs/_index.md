@@ -1,34 +1,47 @@
 # The any projects
 
-Run coding agents on your own Kubernetes: they plan in the open, remember what was decided, and work without seeing your credentials.
+Agents that plan, ask and remember.
 
-They are separate projects. any-rag, any-sdd, any-skills, any-secrets and the session operator work alone; the Matrix connector needs the operator. any-rag, any-sdd and any-skills also run on a laptop with no cluster.
+Your coding agent writes its plan down, asks you the open questions and finds what was decided before. Both first steps below run on a laptop, with no cluster and no login.
 
-This is not for you yet if you need an API that will not change: all of this is young, and the session operator is alpha. "Without seeing your credentials" has limits too: read the [security model](security.md) before you rely on it.
+This is not for you yet if you need an API that will not change: all of this is young, and the session operator is alpha.
 
-## The map
+## First step: let your agent find what you wrote
 
-| Project | The problem it takes on | Needs a cluster |
-|---|---|---|
-| [any-rag](projects/any-rag.md) | What was decided sits in files an agent does not read, or reads whole | No |
-| [any-sdd](projects/any-sdd.md) | Agents plan in a chat window, then the reasons are gone | No |
-| [Session operator](projects/session-operator.md) | Each agent run needs a place to work, a way to reach it and tokens to use | Yes, with Cilium |
-| [Matrix connector](projects/matrix-connector.md) | The agent runs on a cluster, not where people talk | Yes, with the session operator |
-| [any-secrets](projects/any-secrets.md) | An agent that writes a password reads it into its transcript | No to try it; a deployment runs on a cluster |
-| [any-skills](projects/any-skills.md) | Each agent keeps its own copy of the instructions it works from | No |
+[any-rag](projects/any-rag.md) searches your Markdown notes, specs and decisions, and cites the lines it used.
 
-## Which one to start with
+[Index and search one folder](https://github.com/szymonrychu/any-rag/blob/main/docs/quickstart/local-cli.md), then [give it to your agent](https://github.com/szymonrychu/any-rag/blob/main/docs/quickstart/mcp-stdio.md).
 
-| You want | Start with |
+| Need | Required or optional |
 |---|---|
-| Your agent to find what you wrote down | any-rag |
-| Your agents to load the same skills | any-skills |
-| To answer an agent's questions and approve its plan before it builds | any-sdd |
-| Claude Code sessions on your cluster, started by messages, webhooks or schedules | Session operator |
-| To talk to those sessions from a chat room | Matrix connector, after the operator |
-| Passwords in encrypted files without the agent reading them | any-secrets |
+| The `any-rag` binary or its container image | Required |
+| The built-in embedding model, about 90 MB, downloaded once (the image has it) | Required for the quick start |
+| A checkout of the repository, for its example notes and config | Required for the quick start |
+| PostgreSQL with pgvector | Optional: instead of SQLite, for several replicas |
+| An OIDC provider (a login server) | Optional on a laptop; needed for access control |
+| An agent that speaks MCP | Optional: the command line works without one |
 
-[Start small, go big](adoption.md) shows how to grow from one of these to the whole set. The pages of any-rag, any-sdd, any-secrets and any-skills lead to their quick start, deployment, migration and tenant guides.
+## Step two: plans, questions and approval
+
+With [any-sdd](projects/any-sdd.md) each piece of work is a spec: a plan, questions with options, an approval, tasks and a retro. A spec cannot be approved while a question is open.
+
+[Write one spec](https://github.com/szymonrychu/any-sdd/blob/main/docs/quickstart/1-first-spec.md). Without a login there is no access control, so any-sdd cannot tell your approval from your agent's.
+
+| Need | Required or optional |
+|---|---|
+| The `any-sdd` binary or its container image | Required. SQLite is built in |
+| PostgreSQL | Optional: instead of SQLite, for several replicas |
+| An OIDC provider | Optional for local use; needed to serve beyond loopback |
+| any-rag | Optional: only for text search over specs |
+| An agent that speaks MCP | Optional: the command line and web UI work without one |
+
+[Open a read-only copy of the review page](https://anystack.damnedmaker.com/demo/index.html)
+
+## More: agents on your cluster, secrets and skills
+
+[Four more projects](projects/_index.md): the session operator runs agents on your own Kubernetes and is the advanced step; with it come the Matrix connector, any-secrets and any-skills.
+
+Keeping credentials away from an agent has limits: read the [security model](security.md) before you rely on it.
 
 ## Topics
 

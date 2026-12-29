@@ -21,3 +21,9 @@ th, td { border: 1px solid var(--line); padding: 0.25rem 0.75rem; text-align: le
 .hero h1 { max-width: 30ch; margin: 0.5rem 0 1rem; font-size: clamp(1.5rem, 4vw, 2.5rem); line-height: 1.3; font-weight: 600; text-wrap: balance; }
 .hero a { color: #9ccfd6; }
 .links { display: flex; gap: 2rem; }
+/* A tap anywhere on the preview follows its link. */
+.preview { display: block; position: relative; }
+.preview span { display: block; height: 30rem; overflow: hidden; margin-bottom: 0.5rem; border: 1px solid var(--line); border-radius: 0.5rem; }
+/* At the width of the text the copy puts its menu on top: it is cut off. */
+.preview iframe { display: block; width: 100%; height: 44rem; margin-top: -14rem; border: 0; }
+.preview a::after { content: ""; position: absolute; inset: 0; }

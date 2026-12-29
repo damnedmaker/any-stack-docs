@@ -25,7 +25,7 @@ CHECKED = re.compile(r"Checked on (\d{4}-\d{2}-\d{2}), against version \S+")
 # The first line of a block that ends a table.
 BLOCK = re.compile(r"\s*($|#|>|```|~~~|[-*+] |\d+\. )")
 DELIMITER = re.compile(r"\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*")
-SKIP = {".git", "public", "resources", "__pycache__", "images", "vendor"}
+SKIP = {".git", "public", "resources", "__pycache__", "images", "vendor", "demo"}
 TEXT = {".md", ".html", ".css", ".js", ".toml", ".yml", ".yaml", ".sh", ".py", ".lock", ".txt"}
 
 

@@ -9,3 +9,4 @@
 - 2026-12-27: the owner chose GitHub Pages at https://anystack.damnedmaker.com/ to serve the site, not a container image; no CNAME file, the custom domain is a repository setting with Actions deploys.
 - 2026-12-27: hero.js sizes the bitmap from a ResizeObserver on the canvas, not on window resize only: a late style left a 344 px high bitmap stretched over the screen. It skips an unstyled canvas, whose box follows the bitmap and would grow without end at pixel ratio 2.
 - 2026-12-28: manifests are checked with yq and kubeconform against CRDs fetched with git at pinned commits; kubeconform -strict closes no custom schema, so manifests.py adds additionalProperties: false itself. CEL rules are not checked.
+- 2026-12-29: the review page on the homepage is any-sdd's docs/demo of a release, shown as a lazy iframe under a link: it follows light and dark and never goes stale as a screenshot would. The CSS cuts off its menu (14rem); look again when the pin moves.

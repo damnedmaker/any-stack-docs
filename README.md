@@ -6,7 +6,8 @@ This repository holds the pages about the any projects as a family. It is for ar
 
 ## Pages
 
-- [Overview](docs/_index.md): the map and which project to start with
+- [Overview](docs/_index.md): the two first steps, any-rag and any-sdd
+- [More projects](docs/projects/_index.md): the other four and what each needs
 - [Architecture](docs/architecture.md): diagram, storage, needs
 - [A change from idea to merge](docs/walkthrough.md)
 - [Security model](docs/security.md)
