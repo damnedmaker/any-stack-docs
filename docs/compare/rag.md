@@ -46,4 +46,4 @@ We make no claim about search quality against the others. We have measured only 
 
 ## Corrections
 
-If something is wrong or out of date, [open an issue](https://github.com/szymonrychu/any-stack-docs/issues).
+If something is wrong or out of date, [open an issue](https://github.com/damnedmaker/any-stack-docs/issues).

@@ -77,4 +77,4 @@ More about ours: [security](../security.md) and [architecture](../architecture.m
 
 ## Corrections
 
-We did not run the two side by side; this page rests on the sources it links to. If something is wrong or out of date, [open an issue](https://github.com/szymonrychu/any-stack-docs/issues).
+We did not run the two side by side; this page rests on the sources it links to. If something is wrong or out of date, [open an issue](https://github.com/damnedmaker/any-stack-docs/issues).
