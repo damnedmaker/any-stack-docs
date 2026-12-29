@@ -6,8 +6,8 @@
   const canvas = hero.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  // primary, secondary and the rare tertiary of the web UIs
-  const color = (i) => (i % 13 === 0 ? "#d3e8ff" : i % 3 === 0 ? "#b1cbcf" : "#9ccfd6");
+  // primary and secondary of the web UIs, and a few in a faint terminal green
+  const color = (i) => (i % 13 === 0 ? "#5cff9a" : i % 3 === 0 ? "#b1cbcf" : "#9ccfd6");
   let width, height, reach, points = [];
   let frame = 0, last = 0, time = 0, visible = false; // until observed
 
