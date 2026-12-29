@@ -18,7 +18,7 @@ and a web UI, and it can import skills from public GitHub repositories.
 
 ## Why not just a git repository
 
-- **Drafts stay hidden.** Agents get published versions only; writers edit a draft until they publish it ([concepts](https://github.com/szymonrychu/any-skills/blob/main/docs/concepts.md)).
+- **Drafts stay hidden.** Readers get published versions only; writers edit a draft until they publish it ([concepts](https://github.com/szymonrychu/any-skills/blob/main/docs/concepts.md)).
 - **Loaded when needed.** An agent sees skill names by category and fetches a text when it asks for it, with no checkout to keep up to date ([agents](https://github.com/szymonrychu/any-skills/blob/main/docs/guides/agents.md)).
 - **Roles.** Behind OIDC, groups make a caller a reader, writer or admin of a tenant. A reader gets no editing tools, and a listed agent publishes only if its login is in the publish group ([OIDC and tenants](https://github.com/szymonrychu/any-skills/blob/main/docs/guides/oidc-and-tenants.md)).
 - **Secret check.** Publishing is refused when the text holds a private key, a known kind of token or another secret-looking value; an admin can override it ([publish check](https://github.com/szymonrychu/any-skills/blob/main/docs/guides/publish-check.md)).
