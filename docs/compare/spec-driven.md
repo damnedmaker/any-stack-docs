@@ -44,4 +44,4 @@ Both make an agent write down what to build before it builds it. [Spec Kit](http
 
 ## Corrections
 
-We did not run the two side by side. If something is wrong or out of date, [open an issue](https://github.com/szymonrychu/any-stack-docs/issues).
+We did not run the two side by side. If something is wrong or out of date, [open an issue](https://github.com/damnedmaker/any-stack-docs/issues).

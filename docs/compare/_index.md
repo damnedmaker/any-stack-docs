@@ -17,4 +17,4 @@ Three pages put one of the any projects next to tools you may already know. Each
 - We did not install the other products side by side with ours, and we publish no speed or quality numbers against them.
 - Versions move. When a page is older than the release you look at, trust the release.
 
-Something wrong or out of date? [Open an issue](https://github.com/szymonrychu/any-stack-docs/issues) with a link to the source, and we correct the page.
+Something wrong or out of date? [Open an issue](https://github.com/damnedmaker/any-stack-docs/issues) with a link to the source, and we correct the page.
