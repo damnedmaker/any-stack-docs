@@ -11,7 +11,7 @@ The session operator is the advanced step: it runs your agents on your own Kuber
 
 ## Session operator
 
-Each agent run needs a place to work, a way to reach it and tokens to use. It is alpha.
+Each agent run needs a place to work, a way to reach it and tokens to use. It is experimental.
 
 | Need | Required or optional |
 |---|---|

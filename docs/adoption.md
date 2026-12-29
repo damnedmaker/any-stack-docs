@@ -54,7 +54,7 @@ For any-rag, any-sdd and any-skills, import refuses a target that holds data, un
 
 Agents run on your cluster and you talk to them from a chat room. Servers you already share keep their data: skip their install and link them to the agents as MCP servers.
 
-You need a cluster with Cilium, PostgreSQL (with pgvector for any-rag), an S3 bucket, an OIDC provider, TLS, and a Matrix account for the bot; any-secrets also needs a master key and a PGP public key. The session operator is alpha.
+You need a cluster with Cilium, PostgreSQL (with pgvector for any-rag), an S3 bucket, an OIDC provider, TLS, and a Matrix account for the bot; any-secrets also needs a master key and a PGP public key. The session operator is experimental.
 
 Add one part at a time and check it before the next:
 

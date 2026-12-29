@@ -23,7 +23,7 @@ Both run AI agents on Kubernetes. [kagent](https://github.com/kagent-dev/kagent/
 - you want to see and manage each session as a Kubernetes object with one pod
 - you want to send a message to Claude while it works
 - your cluster has Cilium, and you can provide PostgreSQL and S3
-- you accept alpha software from one maintainer
+- you accept experimental software from one maintainer
 
 ## Where kagent is ahead
 
@@ -39,7 +39,7 @@ Both run AI agents on Kubernetes. [kagent](https://github.com/kagent-dev/kagent/
 | Idle sessions | [suspended to storage between turns, no compute needed](https://github.com/kagent-dev/kagent/blob/v1.1.1/docs/architecture/agent-send-message.md#why-it-works-this-way) | [keep their pod until the idle timeout, 1 hour by default](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/reference/agent.md) |
 | Traces | [OpenTelemetry, once you configure an exporter](https://github.com/kagent-dev/kagent/blob/v1.1.1/docs/architecture/telemetry.md) | [Prometheus metrics](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/operations.md#metrics) and logs only |
 | Agents calling agents | [open protocol (A2A)](https://github.com/kagent-dev/kagent/blob/v1.1.1/docs/architecture/a2a-subagents.md) | [own chat between sessions, off by default](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/chat.md) |
-| Maturity | [1.0 since November 2026](https://github.com/kagent-dev/kagent/releases/tag/v1.0.0), repository since January 2025 | [alpha](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/limits.md), repository since December 2026 |
+| Maturity | [1.0 since November 2026](https://github.com/kagent-dev/kagent/releases/tag/v1.0.0), repository since January 2025 | [experimental: the API may change without a migration path](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/limits.md), repository since December 2026 |
 | Community | [thousands of stars](https://github.com/kagent-dev/kagent), [CNCF project](https://github.com/kagent-dev/kagent/blob/v1.1.1/README.md) | [one maintainer](https://github.com/szymonrychu/any-agents-session-operator) |
 
 ## Where ours differs
