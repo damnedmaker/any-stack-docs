@@ -1,6 +1,6 @@
 # Comparisons
 
-Checked on 2026-12-27, against version 1.1.1 of kagent, 1.1.0 of RAGFlow, 6.0.1 of Onyx, 1.5.8 of LightRAG and 1.5.1 of GitHub Spec Kit.
+Checked on 2026-12-27, against version 1.1.1 of kagent and 1.5.1 of GitHub Spec Kit. The any-rag page was checked on 2026-12-29, against version 1.1.0 of RAGFlow, 6.0.4 of Onyx and 1.5.8 of LightRAG.
 
 Three pages put one of the any projects next to tools you may already know. Each one says first who should pick the other tool.
 
@@ -12,7 +12,7 @@ Three pages put one of the any projects next to tools you may already know. Each
 
 ## How these pages are made
 
-- What we say about another product was read in its own repository on the date above. Each row links to that source.
+- What we say about another product was read in its own repository on the dates above. Each row links to that source.
 - What we could not confirm there is left out.
 - We did not install the other products side by side with ours, and we publish no speed or quality numbers against them.
 - Versions move. When a page is older than the release you look at, trust the release.

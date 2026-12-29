@@ -4,7 +4,7 @@ Agents that plan, ask and remember.
 
 Your coding agent writes its plan down, asks you the open questions and finds what was decided before. Both first steps below run on a laptop, with no cluster and no login.
 
-This is not for you yet if you need an API that will not change: all of this is young, and the session operator is alpha.
+This is not for you yet if you need an API that will not change: all of this is young, and the session operator is experimental.
 
 ## First step: let your agent find what you wrote
 

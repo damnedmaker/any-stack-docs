@@ -3,7 +3,7 @@
 Claude Code sessions the Kubernetes way: one session is one object and one pod.
 
 The project is [any-agents-session-operator](https://github.com/szymonrychu/any-agents-session-operator). It is not made,
-endorsed or supported by Anthropic. It is alpha: the API may change without a migration path.
+endorsed or supported by Anthropic. It is experimental: the API may change without a migration path.
 
 ## What it does
 
