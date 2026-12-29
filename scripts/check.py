@@ -26,6 +26,8 @@ CLAIMS = re.compile(r"\b(stable|production[-\s]+ready|secure\s+by\s+default)\b",
 # Markdown: the address of a link or picture, and the code that holds none.
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 CODE = re.compile(r"^(```|~~~).*?^\1|`[^`\n]+`", re.M | re.S)
+# A relative link with a title: the Markdown copy of a page would keep it relative.
+TITLED = re.compile(r"""\]\(\s*(?![a-z][a-z0-9+.-]*:|#)[^)\s]+\s+["'(]""", re.I)
 CHECKED = re.compile(r"Checked on (\d{4}-\d{2}-\d{2}), against version \S+")
 # The first line of a block that ends a table.
 BLOCK = re.compile(r"\s*($|#|>|```|~~~|[-*+] |\d+\. )")
@@ -136,6 +138,8 @@ def sources(root, deny, today):
         if name.parts[:2] == ("docs", "compare") and name.name != "_index.md":
             errors += comparison(path, text, today)
         errors += claims(path, text, allowed)
+        if name.parts[0] == "docs" and TITLED.search(CODE.sub("", text)):
+            errors.append(f"{path}: a relative link takes no title")
     return errors
 
 

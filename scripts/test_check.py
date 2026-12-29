@@ -41,11 +41,16 @@ class Checks(unittest.TestCase):
             "in the future": ("docs/compare/k.md", GOOD.replace("2026-12-01", "2027-01-01")),
             "is not a date": ("docs/compare/k.md", GOOD.replace("2026-12-01", "2026-13-01")),
             "a.md:3: unsupported": ("docs/a.md", "# A\n\nIt is secure by\n> default.\n"),
+            "takes no title": ("docs/a.md", '# A\n\n[b](b.md "B")\n'),
             "listed twice": ("images.lock", "r abc a.png\nr def a.png\n"),
         }
         for message, (name, text) in cases.items():
             with self.subTest(message):
                 self.assertIn(message, self.source(name, text))
+
+    def test_titles_that_pass(self):
+        text = '# A\n\n[x](https://example.com "X") [b](b.md) `[c](c.md "C")`\n'
+        self.assertEqual(self.source("docs/a.md", text), "")
 
     def test_denied_word_fails_and_is_not_printed(self):
         errors = self.source("docs/a.md", "# A\n\nHidden-Word here\n", deny=["hidden-word"])
