@@ -19,6 +19,8 @@ HOST = urlsplit(tomllib.loads(CONFIG.read_text())["baseURL"]).netloc
 
 # En and em dashes, smart quotes, arrows.
 PUNCTUATION = re.compile("[\u2013-\u2015\u2018-\u201f\u2190-\u21ff\u27f0-\u27ff\u2900-\u297f]")
+# What could make a stylesheet or script fetch from another host.
+REMOTE = re.compile(r"(https?:|[\"'(]//\w|@import)")
 # A claim may be wrapped onto the next line.
 CLAIMS = re.compile(r"\b(stable|production[-\s]+ready|secure\s+by\s+default)\b", re.I)
 CHECKED = re.compile(r"Checked on (\d{4}-\d{2}-\d{2}), against version \S+")
@@ -186,7 +188,7 @@ def start_page(public, pages):
             if load and not load.startswith("/images/") and target.is_file():
                 weight += target.stat().st_size
                 # A stylesheet or script could fetch what no tag names.
-                if re.search(r"(https?:|[\"'(]//\w|@import)", target.read_text(errors="replace")):
+                if REMOTE.search(target.read_text(errors="replace")):
                     errors.append(f"{target}: refers to another host")
         if weight > 100_000:
             errors.append(f"{start}: more than 100 kB without pictures")
@@ -217,6 +219,10 @@ def site(public, deny):
                 errors.append(f"{path}: broken link or missing picture: {link}")
             elif url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
                 errors.append(f"{path}: broken anchor: {link}")
+    # The review page is another project's, and no tag names what its files fetch.
+    for path in sorted(public.glob("demo/**/*")):
+        if path.suffix in (".css", ".js") and REMOTE.search(path.read_text(errors="replace")):
+            errors.append(f"{path}: refers to another host")
     return errors + start_page(public, pages)
 
 

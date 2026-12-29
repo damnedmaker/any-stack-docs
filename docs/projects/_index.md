@@ -17,7 +17,7 @@ Each agent run needs a place to work, a way to reach it and tokens to use. It is
 |---|---|
 | Kubernetes with Cilium | Required |
 | PostgreSQL and an S3 bucket | Required |
-| A Claude Code token | Required |
+| A Claude login: a Claude Code token, an Anthropic API key or your own endpoint | Required |
 | gVisor | Optional: off by default |
 
 [Install and ask one question](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/install.md) lists the tools and rights the install needs.
@@ -40,8 +40,9 @@ An agent that writes a password reads it into its transcript.
 |---|---|
 | An OIDC issuer (a login server) | Required; the quick start runs a throwaway one |
 | Secrets in SOPS YAML files | Required |
-| A master key and a PGP public key | Required for a deployment |
-| A cluster | Optional to try it on Linux with Go; a deployment runs on a cluster |
+| A master key, one age key per tenant and a PGP public key | Required for a deployment |
+| TLS, for an https `public_url` and `links_url` | Required for a deployment |
+| A cluster | Optional: the binary and the image run without one, the chart needs it |
 | PostgreSQL | Optional: instead of SQLite |
 
 ## any-skills

@@ -77,6 +77,17 @@ class Checks(unittest.TestCase):
             with self.subTest(message):
                 self.assertIn(message, "\n".join(check.site(self.tree({"index.html": html}), [])))
 
+    def test_review_page_files(self):
+        ok = {"index.html": "", "demo/static/app.css": 'a { src: url("f.woff2") }', "demo/static/a.js": "// x"}
+        self.assertEqual(check.site(self.tree(ok), []), [])
+        for name, text in {
+            "demo/static/app.css": "a { background: url(//example.com/a.png) }",
+            "demo/static/a.js": 'fetch("https://example.com")',
+        }.items():
+            with self.subTest(name):
+                errors = check.site(self.tree({**ok, name: text}), [])
+                self.assertIn(f"{name}: refers to another host", "\n".join(errors))
+
     def test_start_page(self):
         script = '<script src="/hero.js"></script>'
         self.assertEqual(check.site(self.tree({"index.html": script, "hero.js": "// x"}), []), [])

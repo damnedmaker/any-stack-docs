@@ -39,7 +39,7 @@ With [any-sdd](projects/any-sdd.md) each piece of work is a spec: a plan, questi
 
 ## More: agents on your cluster, secrets and skills
 
-[Four more projects](projects/_index.md): the session operator runs agents on your own Kubernetes and is the advanced step; with it come the Matrix connector, any-secrets and any-skills.
+[Four more projects](projects/_index.md): the session operator runs agents on your own Kubernetes and is the advanced step. The other three are installed separately: the Matrix connector needs the operator, any-secrets and any-skills also work alone.
 
 Keeping credentials away from an agent has limits: read the [security model](security.md) before you rely on it.
 
