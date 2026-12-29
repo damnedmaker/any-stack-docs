@@ -16,7 +16,7 @@
 {{- if eq .Destination "https://anystack.damnedmaker.com/demo/index.html" -}}
 {{- /* The read-only review page of fetch.sh: a live preview that follows the
        reader's light or dark setting, covered by the link. */ -}}
-<span class="preview"><span><iframe src="/demo/index.html" title="Preview of the review page" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></span><a href="/demo/index.html">{{ .Text }}</a></span>
+<span class="preview"><span><iframe src="/demo/index.html" title="Preview of the review page" loading="lazy" tabindex="-1" aria-hidden="true" sandbox=""></iframe></span><a href="/demo/index.html">{{ .Text }}</a></span>
 {{- else -}}
 <a href="{{ $href | safeURL }}">{{ .Text }}</a>
 {{- end -}}
