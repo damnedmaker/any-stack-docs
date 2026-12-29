@@ -1,6 +1,6 @@
 # kagent and the session operator
 
-Checked on 2026-12-27, against version 1.1.1 of kagent. Ours is the [any-agents-session-operator](../projects/session-operator.md), version 0.20.0.
+Checked on 2026-12-27, against version 1.1.1 of kagent. Ours is the [any-agents-session-operator](../projects/session-operator.md).
 
 Both run AI agents on Kubernetes. [kagent](https://github.com/kagent-dev/kagent/blob/v1.1.1/README.md) is a framework for building and running many kinds of agents. Ours does one narrow thing: it runs interactive Claude Code sessions, each in its own pod.
 
