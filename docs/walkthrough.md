@@ -66,7 +66,7 @@ Review, CI and merge stay with your git host and your rules; none of these proje
 
 ## What this walk did not show
 
-- A session ends when it is idle or closed; what it did stays in the operator's history, by default for 72 hours after the run ends, and the history [needs no login to read](security.md#person-to-agent).
+- A session ends when it is idle or closed; what it did stays in the operator's history, by default for 72 hours after the run ends, and reading it [needs an admin token or a token of its pool](security.md#person-to-agent).
 - Every part has limits: see the [security model](security.md) and each project's page.
 
 Next: [security model](security.md).

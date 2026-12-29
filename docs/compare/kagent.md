@@ -71,7 +71,7 @@ Not in others. We have more kinds of objects ([10](https://github.com/szymonrych
 |---|---|---|
 | Credentials | [The agent holds a placeholder, a gateway puts in the real value](https://github.com/kagent-dev/kagent/blob/v1.1.1/docs/architecture/credential-injection.md) | [The same idea, with a sidecar and a gateway](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/secrets.md) |
 | Egress rules | [A kind for them](https://github.com/kagent-dev/kagent/blob/v1.1.1/docs/architecture/egress-policies.md) | [A kind for them](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/egress.md) |
-| Tenants, weak until configured | [The server's login mode is `insecure` by default](https://github.com/kagent-dev/kagent/blob/v1.1.1/docs/architecture/oidc-proxy-authentication.md) | [Network policies are off by default, and history needs no login](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/limits.md#who-reaches-what) |
+| Tenants, weak until configured | [The server's login mode is `insecure` by default](https://github.com/kagent-dev/kagent/blob/v1.1.1/docs/architecture/oidc-proxy-authentication.md) | [Network policies are off by default](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/limits.md#who-reaches-what) |
 
 More about ours: [security](../security.md) and [architecture](../architecture.md).
 

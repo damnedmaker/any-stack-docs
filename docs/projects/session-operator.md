@@ -54,7 +54,6 @@ People who run Claude Code on their own Kubernetes cluster for events, schedules
 - Your cluster has no Cilium.
 - You need an API that will not change under you.
 - An agent must not reach a listed host outside the methods and paths of its rule.
-- Reading history without a login is not acceptable and you cannot use network policies.
 - You want other agents than Claude Code, or a web interface.
 
 The chart's own network policies and gVisor are off by default.

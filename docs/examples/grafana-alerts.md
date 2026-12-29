@@ -125,6 +125,6 @@ In Grafana, add a contact point of type "Webhook". Its URL is the `status.url` o
 - A notification Grafana repeats is one more message: no `id` is set.
 - Alert names, labels and annotations, and the log lines the agent reads, are untrusted input. "Data, not instructions" is text in a prompt, not a control. Claude Code also adds a file named as `@path` in that text to the conversation.
 - `allowedTools` limits tools, not data: the agent can query whatever the service account may read, secrets and personal data in logs included.
-- The trigger log keeps the whole event unmasked for 72 hours by default, and the history of the run can be read without a login by whoever reaches the operator's API.
+- The trigger log keeps the whole event unmasked for 72 hours by default, and the history of the run can be read with an admin token or a token of its pool.
 - The MCP server is reachable by every pod that the cluster's network policies let in. Only its token protects it, over plain HTTP here.
 - A prompt over 256 KiB is not run; it is logged as `failed`, `too_large`.
