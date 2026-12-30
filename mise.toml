@@ -7,7 +7,7 @@ yq = "4.55.1"
 
 [tasks.lint]
 description = "Run shellcheck on the scripts"
-run = "shellcheck scripts/*.sh"
+run = "shellcheck scripts/*.sh trial/*.sh"
 
 [tasks.test]
 description = "Test the checks on bad input"

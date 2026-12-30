@@ -12,6 +12,7 @@ This repository holds the pages about the any projects as a family. It is for ar
 - [A change from idea to merge](docs/walkthrough.md)
 - [Security model](docs/security.md)
 - [Start small, go big](docs/adoption.md)
+- [Try the memory servers on minikube](docs/trial.md)
 - [Examples](docs/examples/_index.md): [chat agent](docs/examples/chat-agent.md), [MCP tools](docs/examples/mcp-tools.md), [GitHub developer pool](docs/examples/github-developer-pool.md), [Grafana alerts](docs/examples/grafana-alerts.md), [dreaming pool](docs/examples/dreaming-pool.md), [approval starts work](docs/examples/approval-starts-work.md), [several steps](docs/examples/several-steps.md)
 - [Comparisons](docs/compare/_index.md): [kagent](docs/compare/kagent.md), [RAG](docs/compare/rag.md), [spec-driven development](docs/compare/spec-driven.md)
 

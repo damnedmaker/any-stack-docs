@@ -26,6 +26,8 @@ This repository is public: no secrets, internal hostnames or private names.
 - `layouts/`, `static/`, `hugo.toml`: the Hugo templates and style. Each page is
   also built as `index.md` next to its `index.html`, and `llms.txt` lists them all.
 - `scripts/`: fetch, checks and their tests.
+- `trial/`: what `docs/trial.md` installs on minikube. Its `sh ci` blocks are the
+  page's own commands; keep them runnable as written, from an empty folder.
 
 ## Commands
 

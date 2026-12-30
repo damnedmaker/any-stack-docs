@@ -1,0 +1,23 @@
+# Dex, the login service of any-secrets in the trial: one user with a password that
+# up.sh makes. It listens on loopback inside the any-secrets pod only, because
+# any-secrets accepts a login service without TLS only there.
+issuer: http://127.0.0.1:5556/dex
+storage:
+  type: memory
+web:
+  http: 127.0.0.1:5556
+oauth2:
+  passwordConnector: local
+enablePasswordDB: true
+staticPasswords:
+  - email: trial@example.com
+    hash: "HASH"
+    username: trial
+    userID: 00000000-0000-0000-0000-000000000001
+    groups: [trial]
+staticClients:
+  - id: any-secrets
+    name: any-secrets
+    public: true
+    redirectURIs:
+      - http://127.0.0.1/callback

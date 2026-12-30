@@ -12,3 +12,5 @@
 - 2026-12-29: the review page on the homepage is any-sdd's docs/demo of a release, shown as a lazy iframe under a link: it follows light and dark and never goes stale as a screenshot would. The CSS cuts off its menu (14rem); look again when the pin moves.
 - 2026-12-29: the preview frame is an exception from the start page's 100 kB budget: the check counts only demo/index.html, not the frame's stylesheet (65 kB) and font (71 kB) behind it; it is lazy and below the first screen.
 - 2026-12-29: the preview frame has sandbox="": its origin is opaque, so its fonts need Access-Control-Allow-Origin, which GitHub Pages sends; a plain local server does not and shows fallback fonts.
+- 2026-12-30: trial: any-secrets and Dex share a pod (own manifest, the chart takes no sidecar), Dex is a native sidecar so that it listens before any-secrets reads its discovery, and `enableServiceLinks: false` keeps Kubernetes from setting ANY_SECRETS_* variables.
+- 2026-12-30: trial: age-keygen 1.4 makes post-quantum keys unless told `-pq=false`; any-secrets takes native X25519 only.
