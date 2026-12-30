@@ -31,6 +31,12 @@ This repository is public: no secrets, internal hostnames or private names.
   `.github/workflows/trial.yml` runs them weekly, as one script, on what main
   holds (the first block clones it).
 
+## Upgrade rounds
+
+Adding a row to `docs/versions.md` is part of the maintainers' upgrade steps:
+after each round of upgrades of their own cluster, add a dated row on top and
+keep the last ten rows. Say under "How it was tested" only what was done.
+
 ## Commands
 
     mise run lint         # shellcheck
