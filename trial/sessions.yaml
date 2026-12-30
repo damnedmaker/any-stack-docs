@@ -1,0 +1,86 @@
+# Trial only. Two pools of sessions: "stand-in" answers with model.py, which is not
+# a model; "own-key" asks the Anthropic API with the key of the Secret own-key,
+# which only you can make. operator.sh fills in VERSION.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stand-in-model
+spec:
+  selector:
+    matchLabels: {app: stand-in-model}
+  template:
+    metadata:
+      labels: {app: stand-in-model}
+      annotations: {checksum/model: "CHECKSUM"}
+    spec:
+      containers:
+        - name: model
+          image: python:3.14-alpine
+          command: [python, /app/model.py]
+          readinessProbe:
+            tcpSocket: {port: 8080}
+          volumeMounts:
+            - {name: app, mountPath: /app}
+      volumes:
+        - name: app
+          configMap: {name: stand-in-model}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stand-in-model
+spec:
+  selector: {app: stand-in-model}
+  ports:
+    - port: 8080
+---
+apiVersion: any-agents.io/v1alpha1
+kind: AgentAuth
+metadata:
+  name: stand-in
+spec:
+  endpoint:
+    url: http://stand-in-model.any-trial-sessions.svc.cluster.local:8080
+    models: {default: stand-in, opus: stand-in, sonnet: stand-in, haiku: stand-in, subagent: stand-in}
+---
+apiVersion: any-agents.io/v1alpha1
+kind: Agent
+metadata:
+  name: stand-in
+spec:
+  authRef: stand-in
+  harness:
+    image: ghcr.io/damnedmaker/any-agents-session-wrapper:VERSION
+---
+apiVersion: any-agents.io/v1alpha1
+kind: SessionPool
+metadata:
+  name: stand-in
+spec:
+  agentRef: stand-in
+  maxSessions: 1
+---
+apiVersion: any-agents.io/v1alpha1
+kind: AgentAuth
+metadata:
+  name: own-key
+spec:
+  apiKey:
+    secretKeyRef: {name: own-key, key: token}
+---
+apiVersion: any-agents.io/v1alpha1
+kind: Agent
+metadata:
+  name: own-key
+spec:
+  authRef: own-key
+  harness:
+    image: ghcr.io/damnedmaker/any-agents-session-wrapper:VERSION
+---
+apiVersion: any-agents.io/v1alpha1
+kind: SessionPool
+metadata:
+  name: own-key
+spec:
+  agentRef: own-key
+  maxSessions: 1

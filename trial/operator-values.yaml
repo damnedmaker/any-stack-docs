@@ -1,0 +1,13 @@
+# Trial only, not for real use. The API wants a token; its network policies stay off.
+image: {repository: ghcr.io/damnedmaker/any-agents-session-operator}
+namespaces: [any-trial-sessions]
+adminToken: {secretFrom: {name: operator, value: admin}}
+mcpGatewayKey: {secretFrom: {name: operator, value: gateway}}
+database: {url: {secretFrom: {name: operator, value: url}}}
+s3:
+  endpoint: http://s3.any-trial.svc.cluster.local:7070
+  bucket: sessions
+  accessKey: {secretFrom: {name: operator, value: access}}
+  secretKey: {secretFrom: {name: operator, value: s3}}
+api: {replicas: 1}
+mcpGateway: {replicas: 1}
