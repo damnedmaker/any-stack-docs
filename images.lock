@@ -10,6 +10,7 @@ any-rag 4e5ff12d2474044f2227ed07d1036701fccf7755 cli-search.svg
 any-rag 4e5ff12d2474044f2227ed07d1036701fccf7755 collections.png
 any-rag 4e5ff12d2474044f2227ed07d1036701fccf7755 document.png
 any-rag 4e5ff12d2474044f2227ed07d1036701fccf7755 graph.png
+any-rag 40802415c99d927cbfc9fe1d9f591f3953382866 graph-large.png
 any-rag 4e5ff12d2474044f2227ed07d1036701fccf7755 jobs.png
 any-rag 4e5ff12d2474044f2227ed07d1036701fccf7755 mcp-search.svg
 any-rag 4e5ff12d2474044f2227ed07d1036701fccf7755 search.png
@@ -28,6 +29,7 @@ any-sdd d15ea6bc798fa26d629bf8865955c587a3fd7757 web-review.png
 any-sdd d15ea6bc798fa26d629bf8865955c587a3fd7757 web-spec-list.png
 any-sdd d15ea6bc798fa26d629bf8865955c587a3fd7757 web-spec.png
 any-sdd d15ea6bc798fa26d629bf8865955c587a3fd7757 web-task.png
+any-sdd b46502646f1d3abdb82ebc4647296fac14276a87 web-task-graph.png
 any-secrets e5b822b5f7d5a6c395106457253a3cfeb017ea15 agent.svg
 any-secrets e5b822b5f7d5a6c395106457253a3cfeb017ea15 audit.svg
 any-secrets e5b822b5f7d5a6c395106457253a3cfeb017ea15 known-value.svg

@@ -24,6 +24,8 @@ with OIDC logins, read and write groups per path, and tenants.
 
 ![Web UI: the graph of linked documents](https://raw.githubusercontent.com/damnedmaker/any-rag/4e5ff12d2474044f2227ed07d1036701fccf7755/docs/images/graph.png)
 
+![Web UI: the graph of more than a hundred linked documents of any-rag itself](https://raw.githubusercontent.com/damnedmaker/any-rag/40802415c99d927cbfc9fe1d9f591f3953382866/docs/images/graph-large.png)
+
 ## For whom
 
 People who keep what their team knows in Markdown and want agents to look it up, alone on a
