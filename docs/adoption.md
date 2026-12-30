@@ -50,7 +50,7 @@ Several people and their agents reach one server each of any-rag, any-sdd or any
 | any-skills | the whole database, or published skills one by one | one by one: drafts, versions and history | [migration](https://github.com/damnedmaker/any-skills/blob/main/docs/guides/migration.md) |
 | any-secrets | declared values, declared again; a SQLite file, with its master key and tenant names, to a SQLite deployment | SQLite to Postgres; two databases do not merge | [migration](https://github.com/damnedmaker/any-secrets/blob/main/docs/guides/migration.md) |
 
-For any-rag, any-sdd and any-skills, import refuses a target that holds data, unless you pass `--replace`, which wipes every tenant in it. The same guides cover upgrades to a newer version.
+For any-rag, any-sdd and any-skills, import refuses a target that holds data, unless you pass `--replace`, which wipes every tenant in it. The same guides cover upgrades to a newer version. For releases that ran side by side, see [versions tested together](versions.md).
 
 ## The whole set on Kubernetes
 
