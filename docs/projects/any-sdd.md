@@ -17,8 +17,8 @@ a plan, questions with options, an approval, tasks and a retro, in one database 
 agents reach over a command line, MCP, HTTP and a web UI. A spec is written as a tree of cards,
 one thought per card.
 
-any-sdd has no search of its own, but
-[pushes its specs to any-rag](https://github.com/damnedmaker/any-sdd/blob/main/docs/guides/rag.md),
+any-sdd has no search of its own, but can
+[push its specs to any-rag](https://github.com/damnedmaker/any-sdd/blob/main/docs/guides/rag.md),
 where agents search them next to other documents.
 
 A question can have follow-ups that unlock only when their option is picked. A spec cannot be
