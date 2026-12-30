@@ -13,10 +13,11 @@ makes one. The operator starts a pod for the session, and you follow its events.
 for 72 hours after a run ends, also when the session is gone ([how long](https://github.com/damnedmaker/any-agents-session-operator/blob/main/docs/history.md#how-long)).
 
 The operator is generic: it needs none of the other any projects. Other systems connect to its
-HTTP API, which is always on and wants a token. In version 0.25.0 the only trigger kind a caller of
-that API can name for a message to a pool is `matrix`. What goes further is off until you turn it
-on in the chart: `webhook.enabled`, `mcpServer.enabled` and `chat.enabled`. Which MCP servers and
-hosts a session reaches is what you list.
+HTTP API, which is always on and wants a token. From version 0.26.0 a caller of that API can name a
+trigger kind for a message to a pool only if the pool lists it in `spec.triggerKinds`; a pool
+without the list accepts none, and the operator's own kinds are never accepted. What goes further is
+off until you turn it on in the chart: `webhook.enabled`, `mcpServer.enabled` and `chat.enabled`.
+Which MCP servers and hosts a session reaches is what you list.
 
 A sidecar outside the agent holds the Claude login and the tokens of your egress rules. The agent
 gets placeholders at most, and the sidecar adds the real values to the requests you allowed. A
