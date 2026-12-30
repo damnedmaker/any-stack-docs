@@ -14,3 +14,5 @@
 - 2026-12-29: the preview frame has sandbox="": its origin is opaque, so its fonts need Access-Control-Allow-Origin, which GitHub Pages sends; a plain local server does not and shows fallback fonts.
 - 2026-12-30: trial: any-secrets and Dex share a pod (own manifest, the chart takes no sidecar), Dex is a native sidecar so that it listens before any-secrets reads its discovery, and `enableServiceLinks: false` keeps Kubernetes from setting ANY_SECRETS_* variables.
 - 2026-12-30: trial: age-keygen 1.4 makes post-quantum keys unless told `-pq=false`; any-secrets takes native X25519 only.
+- 2026-12-30: the session wrapper image in docs/examples stays ghcr.io/szymonrychu/any-agents-session-wrapper:0.21.0 after the move to damnedmaker: that tag exists only under the old owner; change owner and tag together when the examples move to a newer release.
+- 2026-12-30: GitHub disables scheduled workflows of a public repo after 60 days without activity, so the weekly trial run can stop silently.

@@ -18,12 +18,12 @@ This repository holds the pages about the any projects as a family. It is for ar
 
 ## The projects
 
-- [any-rag](https://github.com/szymonrychu/any-rag): shared document search for agents ([page](docs/projects/any-rag.md))
-- [any-sdd](https://github.com/szymonrychu/any-sdd): specs, questions and approvals for agent work ([page](docs/projects/any-sdd.md))
-- [any-agents-session-operator](https://github.com/szymonrychu/any-agents-session-operator): Claude Code sessions as Kubernetes objects ([page](docs/projects/session-operator.md))
-- [any-agents-matrix-connector](https://github.com/szymonrychu/any-agents-matrix-connector): talk to those sessions from a Matrix room ([page](docs/projects/matrix-connector.md))
-- [any-secrets](https://github.com/szymonrychu/any-secrets): agents put passwords into encrypted files without seeing them ([page](docs/projects/any-secrets.md))
-- [any-skills](https://github.com/szymonrychu/any-skills): serves skills to agents over MCP ([page](docs/projects/any-skills.md))
+- [any-rag](https://github.com/damnedmaker/any-rag): shared document search for agents ([page](docs/projects/any-rag.md))
+- [any-sdd](https://github.com/damnedmaker/any-sdd): specs, questions and approvals for agent work ([page](docs/projects/any-sdd.md))
+- [any-agents-session-operator](https://github.com/damnedmaker/any-agents-session-operator): Claude Code sessions as Kubernetes objects ([page](docs/projects/session-operator.md))
+- [any-agents-matrix-connector](https://github.com/damnedmaker/any-agents-matrix-connector): talk to those sessions from a Matrix room ([page](docs/projects/matrix-connector.md))
+- [any-secrets](https://github.com/damnedmaker/any-secrets): agents put passwords into encrypted files without seeing them ([page](docs/projects/any-secrets.md))
+- [any-skills](https://github.com/damnedmaker/any-skills): serves skills to agents over MCP ([page](docs/projects/any-skills.md))
 
 ## License
 

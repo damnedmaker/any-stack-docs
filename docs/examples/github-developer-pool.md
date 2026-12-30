@@ -12,7 +12,7 @@ Three things limit the agent, and only the first is a limit of GitHub itself:
 
 ## Before you apply
 
-- The session operator 0.21.0 is installed, with a `sessions` namespace and the Secret `claude-login` in it: its [install guide](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/install.md).
+- The session operator 0.21.0 is installed, with a `sessions` namespace and the Secret `claude-login` in it: its [install guide](https://github.com/damnedmaker/any-agents-session-operator/blob/v0.21.0/docs/install.md).
 - Make a [fine-grained token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens): resource owner `example-org`, "Only select repositories", the chosen ones. Permissions: Contents, Pull requests and Issues read and write, Actions read. Leave out Administration and Workflows.
 - Branch protection does not bind a token whose owner is an admin of the repository or may bypass the rules. Make the token from an account without admin or bypass rights, or turn bypassing off: "Do not allow bypassing the above settings" in a classic branch protection rule, the bypass list of a ruleset.
 - Protect the default branch in GitHub. Contents write can otherwise push to it.
@@ -150,4 +150,4 @@ Send work to the pool with its token, as in [an engine of your own](several-step
 
 ## Next
 
-Read [choose what an agent may do with MCP tools](mcp-tools.md), and the operator's [agents and secrets](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/secrets.md) and [limits](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/limits.md).
+Read [choose what an agent may do with MCP tools](mcp-tools.md), and the operator's [agents and secrets](https://github.com/damnedmaker/any-agents-session-operator/blob/v0.21.0/docs/secrets.md) and [limits](https://github.com/damnedmaker/any-agents-session-operator/blob/v0.21.0/docs/limits.md).

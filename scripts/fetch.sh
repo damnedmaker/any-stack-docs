@@ -15,7 +15,7 @@ get() { # repository, commit, path in the repository, destination
   local git=(git -C "$tmp/$1")
   [ -d "$tmp/$1" ] || git init -q --bare "$tmp/$1"
   "${git[@]}" cat-file -e "$2^{commit}" 2>/dev/null ||
-    "${git[@]}" fetch -q --depth 1 "https://github.com/szymonrychu/$1.git" "$2" ||
+    "${git[@]}" fetch -q --depth 1 "https://github.com/damnedmaker/$1.git" "$2" ||
     { echo "fetch: cannot fetch $1 $2" >&2; exit 1; }
   mkdir -p "$(dirname "$4")"
   "${git[@]}" cat-file blob "$2:$3" >"$4" || { echo "fetch: missing $1 $2 $3" >&2; exit 1; }

@@ -20,7 +20,7 @@ Each agent run needs a place to work, a way to reach it and tokens to use. It is
 | A Claude login: a Claude Code token, an Anthropic API key or your own endpoint | Required |
 | gVisor | Optional: off by default |
 
-[Install and ask one question](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/install.md) lists the tools and rights the install needs.
+[Install and ask one question](https://github.com/damnedmaker/any-agents-session-operator/blob/main/docs/install.md) lists the tools and rights the install needs.
 
 ## Matrix connector
 

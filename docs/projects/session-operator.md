@@ -2,7 +2,7 @@
 
 Claude Code sessions the Kubernetes way: one session is one object and one pod.
 
-The project is [any-agents-session-operator](https://github.com/szymonrychu/any-agents-session-operator). It is not made,
+The project is [any-agents-session-operator](https://github.com/damnedmaker/any-agents-session-operator). It is not made,
 endorsed or supported by Anthropic. It is experimental: the API may change without a migration path.
 
 ## What it does
@@ -10,13 +10,13 @@ endorsed or supported by Anthropic. It is experimental: the API may change witho
 Running Claude Code for events and for other people means giving each run a place to work, a way
 to reach it, and tokens it can use. You send a prompt to an HTTP API, or a webhook or a schedule
 makes one. The operator starts a pod for the session, and you follow its events. By default the history is kept
-for 72 hours after a run ends, also when the session is gone ([how long](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/history.md#how-long)).
+for 72 hours after a run ends, also when the session is gone ([how long](https://github.com/damnedmaker/any-agents-session-operator/blob/main/docs/history.md#how-long)).
 
 A sidecar outside the agent holds the Claude login and the tokens of your egress rules. The agent
 gets placeholders at most, and the sidecar adds the real values to the requests you allowed. A
 Secret that you put into the agent container yourself is readable by the agent.
 
-![Terminal: kubectl get lists the login, the Agent and the session pool, each accepted](https://raw.githubusercontent.com/szymonrychu/any-agents-session-operator/846efe2c0b73a9efd7e98916e79dd830c09966b3/docs/images/objects.svg)
+![Terminal: kubectl get lists the login, the Agent and the session pool, each accepted](https://raw.githubusercontent.com/damnedmaker/any-agents-session-operator/846efe2c0b73a9efd7e98916e79dd830c09966b3/docs/images/objects.svg)
 
 ```text
 $ kubectl -n sessions get agentauths,agents,sessionpools
@@ -30,7 +30,7 @@ NAME                                      QUEUED   RUNNING   WARM   MAX   AGE
 sessionpool.any-agents.io/release-notes   0        1                2     15s
 ```
 
-![Terminal: kubectl get sessions lists one running session of a pool](https://raw.githubusercontent.com/szymonrychu/any-agents-session-operator/846efe2c0b73a9efd7e98916e79dd830c09966b3/docs/images/sessions.svg)
+![Terminal: kubectl get sessions lists one running session of a pool](https://raw.githubusercontent.com/damnedmaker/any-agents-session-operator/846efe2c0b73a9efd7e98916e79dd830c09966b3/docs/images/sessions.svg)
 
 ```text
 $ kubectl -n sessions get sessions
@@ -60,9 +60,9 @@ The chart's own network policies and gVisor are off by default.
 
 ## Read more
 
-- [Documentation](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/README.md)
-- [Limits](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/limits.md)
-- [Agents and secrets](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/secrets.md)
+- [Documentation](https://github.com/damnedmaker/any-agents-session-operator/blob/main/docs/README.md)
+- [Limits](https://github.com/damnedmaker/any-agents-session-operator/blob/main/docs/limits.md)
+- [Agents and secrets](https://github.com/damnedmaker/any-agents-session-operator/blob/main/docs/secrets.md)
 
 On this site: [compared with kagent](../compare/kagent.md), [architecture](../architecture.md),
 [security model](../security.md).

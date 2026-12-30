@@ -6,8 +6,8 @@ These manifests were not run end to end. CI only checks them against the CRD sch
 
 ## Before you apply
 
-- The session operator is installed, with a `sessions` namespace and the Secret `claude-login` in it: its [install guide](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/install.md). Its chart value `serviceNamespaces` lists `matrix`; with `networkPolicy.enabled`, `networkPolicy.apiIngressFrom` also admits the connector's pods.
-- The connector is installed in the namespace `matrix`, and the Secrets `matrix-bot` and `matrix-tools` exist: [step 1 of its guide](https://github.com/szymonrychu/any-agents-matrix-connector/blob/v0.7.1/docs/guides/1-first-answer.md) has the chart values and the commands. Take the chart version 0.7.1 to match the schemas used here. The chart value `secrets` must name `matrix-bot` and `chat-token`; the operator makes `chat-token` for the pool `chat`.
+- The session operator is installed, with a `sessions` namespace and the Secret `claude-login` in it: its [install guide](https://github.com/damnedmaker/any-agents-session-operator/blob/v0.21.0/docs/install.md). Its chart value `serviceNamespaces` lists `matrix`; with `networkPolicy.enabled`, `networkPolicy.apiIngressFrom` also admits the connector's pods.
+- The connector is installed in the namespace `matrix`, and the Secrets `matrix-bot` and `matrix-tools` exist: [step 1 of its guide](https://github.com/damnedmaker/any-agents-matrix-connector/blob/v0.7.1/docs/guides/1-first-answer.md) has the chart values and the commands. Take the chart version 0.7.1 to match the schemas used here. The chart value `secrets` must name `matrix-bot` and `chat-token`; the operator makes `chat-token` for the pool `chat`.
 - The room has encryption off and the bot is invited.
 
 ## The manifests
@@ -84,8 +84,8 @@ spec:
 - Encrypted rooms are not supported, so the homeserver can read the messages.
 - The history of a run can be read with an admin token or a token of its pool: see the [security model](../security.md#person-to-agent).
 - `maxSessions: 1` is enough for one room only.
-- The command filters are partial: with `@` commands off a bare name such as `@Makefile` is still attached, and with `!` commands off `!` is not checked: see the connector's [limits](https://github.com/szymonrychu/any-agents-matrix-connector/blob/v0.7.1/docs/limits.md#what-protects-you-and-what-does-not).
+- The command filters are partial: with `@` commands off a bare name such as `@Makefile` is still attached, and with `!` commands off `!` is not checked: see the connector's [limits](https://github.com/damnedmaker/any-agents-matrix-connector/blob/v0.7.1/docs/limits.md#what-protects-you-and-what-does-not).
 
 ## Next
 
-Sending files also needs an egress rule for the Agent. It is in the connector's [shipped example](https://github.com/szymonrychu/any-agents-matrix-connector/blob/v0.7.1/docs/examples/messenger.yaml), together with the fields for a bridged messenger. Its [guides](https://github.com/szymonrychu/any-agents-matrix-connector/blob/v0.7.1/docs/README.md) go on from one room, and its [limits](https://github.com/szymonrychu/any-agents-matrix-connector/blob/v0.7.1/docs/limits.md) are worth reading before anyone else joins.
+Sending files also needs an egress rule for the Agent. It is in the connector's [shipped example](https://github.com/damnedmaker/any-agents-matrix-connector/blob/v0.7.1/docs/examples/messenger.yaml), together with the fields for a bridged messenger. Its [guides](https://github.com/damnedmaker/any-agents-matrix-connector/blob/v0.7.1/docs/README.md) go on from one room, and its [limits](https://github.com/damnedmaker/any-agents-matrix-connector/blob/v0.7.1/docs/limits.md) are worth reading before anyone else joins.
