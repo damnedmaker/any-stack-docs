@@ -12,3 +12,4 @@
 - 2026-12-29: the review page on the homepage is any-sdd's docs/demo of a release, shown as a lazy iframe under a link: it follows light and dark and never goes stale as a screenshot would. The CSS cuts off its menu (14rem); look again when the pin moves.
 - 2026-12-29: the preview frame is an exception from the start page's 100 kB budget: the check counts only demo/index.html, not the frame's stylesheet (65 kB) and font (71 kB) behind it; it is lazy and below the first screen.
 - 2026-12-29: the preview frame has sandbox="": its origin is opaque, so its fonts need Access-Control-Allow-Origin, which GitHub Pages sends; a plain local server does not and shows fallback fonts.
+- 2026-12-30: the session wrapper image in docs/examples stays ghcr.io/szymonrychu/any-agents-session-wrapper:0.21.0 after the move to damnedmaker: that tag exists only under the old owner; change owner and tag together when the examples move to a newer release.
