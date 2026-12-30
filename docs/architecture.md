@@ -55,12 +55,12 @@ any-secrets `file_edit` answers with a curl command and a one-time link, as `mat
 
 | Part | Needs | Reference |
 |---|---|---|
-| Session operator | Kubernetes with Cilium, PostgreSQL, an S3 bucket, a Claude login or your own endpoint | [install](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/install.md) |
-| Matrix connector | The session operator, a Matrix account for the bot, a room without encryption | [first answer](https://github.com/szymonrychu/any-agents-matrix-connector/blob/main/docs/guides/1-first-answer.md) |
-| any-rag | Nothing more on a laptop (the built-in model is downloaded once); for a shared service an OIDC provider and Postgres with pgvector | [ways to run it](https://github.com/szymonrychu/any-rag/blob/main/docs/running/README.md) |
-| any-sdd | Nothing more on a laptop; for a team an OIDC provider and Postgres | [ways to run it](https://github.com/szymonrychu/any-sdd/blob/main/docs/running/README.md) |
-| any-secrets | An OIDC issuer, TLS, a master key, age keys, a PGP public key, SOPS YAML files | [running it for real](https://github.com/szymonrychu/any-secrets/blob/main/docs/quickstart/4-run-for-real.md) |
-| any-skills | Nothing more on a laptop; for a team an OIDC provider and Postgres | [ways to run it](https://github.com/szymonrychu/any-skills/blob/main/docs/running/README.md) |
+| Session operator | Kubernetes with Cilium, PostgreSQL, an S3 bucket, a Claude login or your own endpoint | [install](https://github.com/damnedmaker/any-agents-session-operator/blob/main/docs/install.md) |
+| Matrix connector | The session operator, a Matrix account for the bot, a room without encryption | [first answer](https://github.com/damnedmaker/any-agents-matrix-connector/blob/main/docs/guides/1-first-answer.md) |
+| any-rag | Nothing more on a laptop (the built-in model is downloaded once); for a shared service an OIDC provider and Postgres with pgvector | [ways to run it](https://github.com/damnedmaker/any-rag/blob/main/docs/running/README.md) |
+| any-sdd | Nothing more on a laptop; for a team an OIDC provider and Postgres | [ways to run it](https://github.com/damnedmaker/any-sdd/blob/main/docs/running/README.md) |
+| any-secrets | An OIDC issuer, TLS, a master key, age keys, a PGP public key, SOPS YAML files | [running it for real](https://github.com/damnedmaker/any-secrets/blob/main/docs/quickstart/4-run-for-real.md) |
+| any-skills | Nothing more on a laptop; for a team an OIDC provider and Postgres | [ways to run it](https://github.com/damnedmaker/any-skills/blob/main/docs/running/README.md) |
 
 OIDC is the login standard of most identity providers. [SOPS](https://github.com/getsops/sops) encrypts the values of a YAML file, and age is the kind of key it uses here.
 
@@ -77,8 +77,8 @@ OIDC is the login standard of most identity providers. [SOPS](https://github.com
 
 How they are connected:
 
-- A session reaches an MCP server through the gateway, which adds the server's login. The objects for that are in the operator's [MCP guide](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/mcp.md).
-- any-sdd and any-rag meet only over the HTTP API of any-rag: [pushing to any-rag](https://github.com/szymonrychu/any-sdd/blob/main/docs/guides/rag.md).
-- The connector hands a room's messages to a pool of the operator and serves the tools the agent answers with: [tools](https://github.com/szymonrychu/any-agents-matrix-connector/blob/main/docs/reference/tools.md).
+- A session reaches an MCP server through the gateway, which adds the server's login. The objects for that are in the operator's [MCP guide](https://github.com/damnedmaker/any-agents-session-operator/blob/main/docs/mcp.md).
+- any-sdd and any-rag meet only over the HTTP API of any-rag: [pushing to any-rag](https://github.com/damnedmaker/any-sdd/blob/main/docs/guides/rag.md).
+- The connector hands a room's messages to a pool of the operator and serves the tools the agent answers with: [tools](https://github.com/damnedmaker/any-agents-matrix-connector/blob/main/docs/reference/tools.md).
 
 Next: [a change from idea to merge](walkthrough.md).

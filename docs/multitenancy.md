@@ -16,10 +16,10 @@ Without OIDC there is no access control. any-rag, any-sdd and any-skills then tr
 
 | Server | Roles in a tenant | Each tenant has | Project guide |
 |---|---|---|---|
-| any-rag | admins; read and write groups per collection and path | collections, documents, links, jobs, sync feed | [multitenancy](https://github.com/szymonrychu/any-rag/blob/main/docs/guides/multitenancy.md), [access](https://github.com/szymonrychu/any-rag/blob/main/docs/access.md) |
-| any-sdd | readers, writers, approvers, admins | specs, documents, tasks, decisions | [OIDC and tenants](https://github.com/szymonrychu/any-sdd/blob/main/docs/guides/oidc-and-tenants.md) |
-| any-skills | readers, writers, admins | skills, categories, versions, graph | [OIDC and tenants](https://github.com/szymonrychu/any-skills/blob/main/docs/guides/oidc-and-tenants.md) |
-| any-secrets | none: being in the tenant is the only gate | secrets and keys of its own | [how it works](https://github.com/szymonrychu/any-secrets/blob/main/docs/how-it-works.md) |
+| any-rag | admins; read and write groups per collection and path | collections, documents, links, jobs, sync feed | [multitenancy](https://github.com/damnedmaker/any-rag/blob/main/docs/guides/multitenancy.md), [access](https://github.com/damnedmaker/any-rag/blob/main/docs/access.md) |
+| any-sdd | readers, writers, approvers, admins | specs, documents, tasks, decisions | [OIDC and tenants](https://github.com/damnedmaker/any-sdd/blob/main/docs/guides/oidc-and-tenants.md) |
+| any-skills | readers, writers, admins | skills, categories, versions, graph | [OIDC and tenants](https://github.com/damnedmaker/any-skills/blob/main/docs/guides/oidc-and-tenants.md) |
+| any-secrets | none: being in the tenant is the only gate | secrets and keys of its own | [how it works](https://github.com/damnedmaker/any-secrets/blob/main/docs/how-it-works.md) |
 
 A tenant without an `access` block of its own uses the top-level one (any-rag, any-sdd, any-skills).
 
@@ -55,7 +55,7 @@ spec:
     - name: rag
 ```
 
-The client's token also needs any-rag's `auth.oidc.audience` in `aud`. The client's groups decide what it reaches, not the path. A client whose groups grant two tenants can use either path, so put each client in the groups of one tenant only. The chart value `serviceNamespaces` has to list the namespace of the server. The pieces are described in the operator's [MCP servers](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/mcp.md) page.
+The client's token also needs any-rag's `auth.oidc.audience` in `aud`. The client's groups decide what it reaches, not the path. A client whose groups grant two tenants can use either path, so put each client in the groups of one tenant only. The chart value `serviceNamespaces` has to list the namespace of the server. The pieces are described in the operator's [MCP servers](https://github.com/damnedmaker/any-agents-session-operator/blob/main/docs/mcp.md) page.
 
 ## The operator: namespaces, not tenants
 
@@ -64,13 +64,13 @@ In the session operator the border between teams is the Kubernetes namespace. An
 These cross that border:
 
 - The admin token of the API covers all pools and chat rooms. A pool token covers its own pool.
-- A login of the [MCP server for data](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/mcp.md#risks) reads and deletes the data of all pools, and can start sessions in any of them.
+- A login of the [MCP server for data](https://github.com/damnedmaker/any-agents-session-operator/blob/main/docs/mcp.md#risks) reads and deletes the data of all pools, and can start sessions in any of them.
 - The admin token reads the history of finished runs of all pools, a pool token that of its own. Turn the chart's network policies on and limit who reaches the API, or keep no history.
-- Write access to `SessionPool` or `Session` in a namespace can use any free volume of the cluster ([hardening](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/hardening.md#rights)).
+- Write access to `SessionPool` or `Session` in a namespace can use any free volume of the cluster ([hardening](https://github.com/damnedmaker/any-agents-session-operator/blob/main/docs/hardening.md#rights)).
 - The MCP gateway can read every Secret of the namespaces the operator serves.
 - Egress rules and MCP servers can point at Services in any namespace the chart lists.
 
-See the operator's [limits](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/limits.md) and [secrets](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/secrets.md), and the [security model](security.md).
+See the operator's [limits](https://github.com/damnedmaker/any-agents-session-operator/blob/main/docs/limits.md) and [secrets](https://github.com/damnedmaker/any-agents-session-operator/blob/main/docs/secrets.md), and the [security model](security.md).
 
 ## Limits
 

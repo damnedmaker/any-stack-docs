@@ -14,7 +14,7 @@ These manifests were not run end to end. CI only checks them against the CRD sch
 
 ## Before you apply
 
-- The session operator 0.21.0 is installed, with a `sessions` namespace and the Secret `claude-login` in it: its [install guide](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/install.md). The chart value `serviceNamespaces` lists `tools`.
+- The session operator 0.21.0 is installed, with a `sessions` namespace and the Secret `claude-login` in it: its [install guide](https://github.com/damnedmaker/any-agents-session-operator/blob/v0.21.0/docs/install.md). The chart value `serviceNamespaces` lists `tools`.
 - Your MCP server runs in `tools` and asks for a bearer token, which is in the Secret `tickets` (key `token`) of `sessions`.
 - Its tool and argument names are in the server's documentation. The tool names it listed are in `status.tools` of the `AgentMcpServer`.
 
@@ -94,7 +94,7 @@ spec:
 
 ## What it does not enforce
 
-The limits of [argument rules](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/limits.md#argument-rules):
+The limits of [argument rules](https://github.com/damnedmaker/any-agents-session-operator/blob/v0.21.0/docs/limits.md#argument-rules):
 
 - A search tool in `optionalFor` returns whatever the server's login can see. Results are not filtered.
 - What is public, and what another token of the agent opens, can be read in other ways.
@@ -103,8 +103,8 @@ The limits of [argument rules](https://github.com/szymonrychu/any-agents-session
 - Only top-level arguments are checked. An argument with an unrelated name (`target` beside a rule for `project`) or a nested one passes, and so does what a call carries beside its arguments, such as answers to questions of the server.
 - Whoever may change the `Agent`, for example by a merge to the repository it is deployed from, can change the rules.
 
-And of the gateway itself: an egress rule for the host of the MCP server lets the agent go around it, lists and rules included, and this is not checked ([limits](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/limits.md#sessions-tokens-and-the-mcp-gateway)).
+And of the gateway itself: an egress rule for the host of the MCP server lets the agent go around it, lists and rules included, and this is not checked ([limits](https://github.com/damnedmaker/any-agents-session-operator/blob/v0.21.0/docs/limits.md#sessions-tokens-and-the-mcp-gateway)).
 
 ## Next
 
-All fields and error cases are in the operator's [MCP page](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/mcp.md#servers-of-a-session). The [GitHub developer pool](github-developer-pool.md) uses these rules to hold an agent to some repositories.
+All fields and error cases are in the operator's [MCP page](https://github.com/damnedmaker/any-agents-session-operator/blob/v0.21.0/docs/mcp.md#servers-of-a-session). The [GitHub developer pool](github-developer-pool.md) uses these rules to hold an agent to some repositories.

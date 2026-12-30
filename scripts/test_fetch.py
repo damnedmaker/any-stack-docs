@@ -21,7 +21,7 @@ class Demo(unittest.TestCase):
             GIT_CONFIG_NOSYSTEM="1",
             GIT_CONFIG_COUNT="1",
             GIT_CONFIG_KEY_0=f"url.file://{self.tmp}/remote/.insteadOf",
-            GIT_CONFIG_VALUE_0="https://github.com/szymonrychu/",
+            GIT_CONFIG_VALUE_0="https://github.com/damnedmaker/",
         )
         self.repo = self.tmp / "remote" / "r.git"
         self.site = self.tmp / "site"

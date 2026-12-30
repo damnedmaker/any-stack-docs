@@ -10,7 +10,7 @@ This is not for you yet if you need an API that will not change: all of this is 
 
 [any-rag](projects/any-rag.md) searches your Markdown notes, specs and decisions, and cites the lines it used.
 
-[Index and search one folder](https://github.com/szymonrychu/any-rag/blob/main/docs/quickstart/local-cli.md), then [give it to your agent](https://github.com/szymonrychu/any-rag/blob/main/docs/quickstart/mcp-stdio.md).
+[Index and search one folder](https://github.com/damnedmaker/any-rag/blob/main/docs/quickstart/local-cli.md), then [give it to your agent](https://github.com/damnedmaker/any-rag/blob/main/docs/quickstart/mcp-stdio.md).
 
 | Need | Required or optional |
 |---|---|
@@ -25,7 +25,7 @@ This is not for you yet if you need an API that will not change: all of this is 
 
 With [any-sdd](projects/any-sdd.md) each piece of work is a spec: a plan, questions with options, an approval, tasks and a retro. A spec cannot be approved while a question is open.
 
-[Write one spec](https://github.com/szymonrychu/any-sdd/blob/main/docs/quickstart/1-first-spec.md). Without a login there is no access control, so any-sdd cannot tell your approval from your agent's.
+[Write one spec](https://github.com/damnedmaker/any-sdd/blob/main/docs/quickstart/1-first-spec.md). Without a login there is no access control, so any-sdd cannot tell your approval from your agent's.
 
 | Need | Required or optional |
 |---|---|
@@ -45,11 +45,11 @@ Keeping credentials away from an agent has limits: read the [security model](sec
 
 ## Topics
 
-- [Decision trees](https://github.com/szymonrychu/any-sdd/blob/main/docs/learn/decision-trees.md): how an agent asks its questions
-- [The way of working](https://github.com/szymonrychu/any-sdd/blob/main/docs/learn/way-of-working.md): from spec to retro
-- [Agents and secrets](https://github.com/szymonrychu/any-agents-session-operator/blob/main/docs/secrets.md): where a credential is, and where that ends
-- [How any-secrets works](https://github.com/szymonrychu/any-secrets/blob/main/docs/how-it-works.md)
-- [A bridged messenger](https://github.com/szymonrychu/any-agents-matrix-connector/blob/main/docs/guides/5-bridged-messenger.md): other messengers through Matrix
+- [Decision trees](https://github.com/damnedmaker/any-sdd/blob/main/docs/learn/decision-trees.md): how an agent asks its questions
+- [The way of working](https://github.com/damnedmaker/any-sdd/blob/main/docs/learn/way-of-working.md): from spec to retro
+- [Agents and secrets](https://github.com/damnedmaker/any-agents-session-operator/blob/main/docs/secrets.md): where a credential is, and where that ends
+- [How any-secrets works](https://github.com/damnedmaker/any-secrets/blob/main/docs/how-it-works.md)
+- [A bridged messenger](https://github.com/damnedmaker/any-agents-matrix-connector/blob/main/docs/guides/5-bridged-messenger.md): other messengers through Matrix
 
 ## Read on
 

@@ -36,7 +36,7 @@ The agent reaches its tools through the MCP gateway, which holds the logins. It 
 
 The agent searches [any-rag](projects/any-rag.md) for notes and earlier specs about shipping and email. Each hit cites the document it came from.
 
-![any-rag web UI: a search in the documents of a demo shop, each hit with its file, heading and related documents](https://raw.githubusercontent.com/szymonrychu/any-rag/4e5ff12d2474044f2227ed07d1036701fccf7755/docs/images/search.png)
+![any-rag web UI: a search in the documents of a demo shop, each hit with its file, heading and related documents](https://raw.githubusercontent.com/damnedmaker/any-rag/4e5ff12d2474044f2227ed07d1036701fccf7755/docs/images/search.png)
 
 ## 4. The spec and its questions
 
@@ -46,7 +46,7 @@ The agent creates a spec in [any-sdd](projects/any-sdd.md) and writes the plan a
 
 Alice opens the spec in the web UI, answers the questions and approves. Approval is refused while a question is open. Who else can answer or approve, agents included, depends on [your setup](security.md#person-to-agent).
 
-![any-sdd review page of the spec order-emails: one answered question, one open follow-up and a locked one below it](https://raw.githubusercontent.com/szymonrychu/any-sdd/d15ea6bc798fa26d629bf8865955c587a3fd7757/docs/images/web-review.png)
+![any-sdd review page of the spec order-emails: one answered question, one open follow-up and a locked one below it](https://raw.githubusercontent.com/damnedmaker/any-sdd/d15ea6bc798fa26d629bf8865955c587a3fd7757/docs/images/web-review.png)
 
 Alice then writes "approved" in the room. If the earlier session has ended, a new one starts; it knows only what is in the room, and reads the plan and the answers from any-sdd.
 
@@ -54,7 +54,7 @@ Alice then writes "approved" in the room. If the earlier session has ended, a ne
 
 The agent writes an implementation plan and cuts it into tasks. Task status moves one step at a time, and a blocker stays visible. The picture shows another example spec, `checkout-flow`.
 
-![any-sdd task page from the demo data: a task in progress, blocked by another task that is still to do](https://raw.githubusercontent.com/szymonrychu/any-sdd/d15ea6bc798fa26d629bf8865955c587a3fd7757/docs/images/web-task.png)
+![any-sdd task page from the demo data: a task in progress, blocked by another task that is still to do](https://raw.githubusercontent.com/damnedmaker/any-sdd/d15ea6bc798fa26d629bf8865955c587a3fd7757/docs/images/web-task.png)
 
 The email service needs a password in the deployment repository. The agent asks [any-secrets](projects/any-secrets.md) to generate one and to put it into the encrypted file. It gets the file back with the value inside, encrypted, and never sees the value. The file itself is meant to travel by a one-time upload link, so the agent needs an egress rule for the any-secrets host; such a rule [opens the direct path](security.md#mcp-gateway) past the gateway. The agent does choose where the value goes, so this is [not a defence against a hostile agent](security.md#services).
 
