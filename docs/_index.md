@@ -23,7 +23,7 @@ This is not for you yet if you need an API that will not change: all of this is 
 
 ## Step two: plans, questions and approval
 
-With [any-sdd](projects/any-sdd.md) each piece of work is a spec: a plan, questions with options, an approval, tasks and a retro. A spec cannot be approved while a question is open.
+With [any-sdd](projects/any-sdd.md) each piece of work is a spec: a plan written as cards, questions with options, an approval, tasks and a retro. A spec cannot be approved while a question is open.
 
 [Write one spec](https://github.com/damnedmaker/any-sdd/blob/main/docs/quickstart/1-first-spec.md). Without a login there is no access control, so any-sdd cannot tell your approval from your agent's.
 
@@ -32,7 +32,7 @@ With [any-sdd](projects/any-sdd.md) each piece of work is a spec: a plan, questi
 | The `any-sdd` binary or its container image | Required. SQLite is built in |
 | PostgreSQL | Optional: instead of SQLite, for several replicas |
 | An OIDC provider | Optional for local use; needed to serve beyond loopback |
-| any-rag | Optional: only for text search over specs |
+| any-rag | Optional: any-sdd pushes specs to it, so agents can search them |
 | An agent that speaks MCP | Optional: the command line and web UI work without one |
 
 [Open a read-only copy of the review page](https://anystack.damnedmaker.com/demo/index.html)

@@ -14,7 +14,12 @@ can answer and approve them.
 
 Agents plan in a chat window, then the reasons are gone. In any-sdd each piece of work is a spec:
 a plan, questions with options, an approval, tasks and a retro, in one database that you and your
-agents reach over a command line, MCP, HTTP and a web UI.
+agents reach over a command line, MCP, HTTP and a web UI. A spec is written as a tree of cards,
+one thought per card.
+
+any-sdd has no search of its own, but
+[pushes its specs to any-rag](https://github.com/damnedmaker/any-sdd/blob/main/docs/guides/rag.md),
+where agents search them next to other documents.
 
 A question can have follow-ups that unlock only when their option is picked. A spec cannot be
 approved while a question is open.
@@ -22,6 +27,8 @@ approved while a question is open.
 ![Web UI review page of a demo spec: one answered question, an open follow-up with its options and a recommended one, and a locked follow-up below it](https://raw.githubusercontent.com/damnedmaker/any-sdd/d15ea6bc798fa26d629bf8865955c587a3fd7757/docs/images/web-review.png)
 
 After approval the work is cut into tasks with dependencies, so progress and blockers are visible.
+
+![Web UI: task graph of an invented demo spec, tasks with dependencies, some of them blocked](https://raw.githubusercontent.com/damnedmaker/any-sdd/b46502646f1d3abdb82ebc4647296fac14276a87/docs/images/web-task-graph.png)
 
 ![Web UI board of a demo web shop: specs as cards in one column per status](https://raw.githubusercontent.com/damnedmaker/any-sdd/d15ea6bc798fa26d629bf8865955c587a3fd7757/docs/images/web-board.png)
 
