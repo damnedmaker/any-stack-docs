@@ -1,0 +1,7 @@
+# No login: everyone who reaches the Service may do everything. Trial only.
+insecure: true
+database:
+  driver: postgres
+secretEnv:
+  databaseUrl:
+    secretName: any-sdd-db

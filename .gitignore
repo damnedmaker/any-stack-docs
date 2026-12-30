@@ -5,3 +5,4 @@
 /static/vendor/
 /.hugo_build.lock
 __pycache__/
+/trial/keys/

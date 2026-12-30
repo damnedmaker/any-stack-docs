@@ -58,5 +58,6 @@ Keeping credentials away from an agent has limits: read the [security model](sec
 - [Security model](security.md): what is stopped and what is not
 - [Multitenancy](multitenancy.md): several teams on one install, and where that ends
 - [Start small, go big](adoption.md)
+- [Try the memory servers on minikube](trial.md): one machine, no access control
 - [Examples](examples/_index.md): manifests to start from
 - [Comparisons](compare/_index.md): [kagent](compare/kagent.md), [other RAG tools](compare/rag.md), [spec-driven development](compare/spec-driven.md)
