@@ -30,7 +30,7 @@ forward() {
 header=()
 if [ "$1" = secrets ]; then
   forward deployment/any-secrets 5556
-  token=$(curl -sS --fail-with-body "http://127.0.0.1:$port/dex/token" \
+  token=$(curl -sS --noproxy '*' --fail-with-body "http://127.0.0.1:$port/dex/token" \
     -d grant_type=password -d client_id=any-secrets -d username=trial@example.com \
     --data-urlencode password@keys/dex.password -d 'scope=openid profile groups' | jq -r .access_token)
   header=(-H @-)
@@ -41,7 +41,7 @@ request=$(jq -cn --arg name "$tool" --argjson arguments "$arguments" \
   '{jsonrpc: "2.0", id: 1, method: "tools/call", params: {name: $name, arguments: $arguments}}')
 # The token goes to curl on its input, not as an argument that other users can see.
 answer=$(if [ "$1" = secrets ]; then printf 'Authorization: Bearer %s\n' "$token"; fi |
-  curl -sS --fail-with-body ${header[@]+"${header[@]}"} -H 'Content-Type: application/json' \
+  curl -sS --noproxy '*' --fail-with-body ${header[@]+"${header[@]}"} -H 'Content-Type: application/json' \
     -H 'Accept: application/json, text/event-stream' -d "$request" "http://127.0.0.1:$port/mcp")
 sed -n 's/^data: //p; /^{/p' <<<"$answer" | jq -e '.result | select(.isError != true) | .structuredContent // .content' ||
   { echo "$answer" >&2; exit 1; }

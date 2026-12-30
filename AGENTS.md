@@ -28,6 +28,8 @@ This repository is public: no secrets, internal hostnames or private names.
 - `scripts/`: fetch, checks and their tests.
 - `trial/`: what `docs/trial.md` installs on minikube. Its `sh ci` blocks are the
   page's own commands; keep them runnable as written, from an empty folder.
+  `.github/workflows/trial.yml` runs them weekly, as one script, on what main
+  holds (the first block clones it).
 
 ## Commands
 

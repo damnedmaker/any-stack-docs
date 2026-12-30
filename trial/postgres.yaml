@@ -1,3 +1,4 @@
+# Trial only, not for real use.
 # One PostgreSQL for the trial, with a database per server. The image has pgvector,
 # which any-rag needs.
 apiVersion: v1

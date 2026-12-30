@@ -19,7 +19,7 @@ Start in an empty folder:
 ```sh ci
 git clone https://github.com/damnedmaker/any-stack-docs.git
 cd any-stack-docs/trial
-minikube start -p any-trial --cni=cilium --container-runtime=containerd --memory=4g --cpus=2
+minikube start -p any-trial --cni=cilium --container-runtime=containerd --memory=4g --cpus=2 --keep-context
 ./up.sh
 ```
 
@@ -72,18 +72,28 @@ kubectl --context any-trial -n any-trial port-forward service/any-sdd 7001:8080
 Then tell the agent, here Claude Code:
 
 ```sh
-claude mcp add --transport http any-sdd-trial http://127.0.0.1:7001/mcp
+claude mcp add --scope user --transport http any-sdd-trial http://127.0.0.1:7001/mcp
 ```
+
+`--scope user` registers it for every folder you work in; without it, Claude Code registers it for the current folder only.
 
 any-rag (`service/any-rag`) and any-skills (`service/any-skills`) work the same way on other ports. any-secrets wants a token of Dex, which `call.sh` fetches by itself; connecting an agent to it is not part of this trial.
 
 ## Remove it
 
+This deletes all data. The files any-secrets encrypted still open with `keys/pgp-private.asc`: if you want to keep them, first copy that file to a place outside `keys/`.
+
+Then run this in `any-stack-docs/trial`, the folder that holds `keys/`. In any other folder it leaves `keys` alone and says so.
+
 ```sh
 minikube delete -p any-trial
-rm -rf keys
+if [ -f up.sh ] && [ -f dex.yaml ]; then rm -rf keys; else echo "keys not removed: run this in any-stack-docs/trial" >&2; fi
 ```
 
-This deletes all data. The files any-secrets encrypted still open with `keys/pgp-private.asc`, so keep that file if you want to keep them.
+If you connected Claude Code, remove that too, under each name you added:
+
+```sh
+claude mcp remove any-sdd-trial
+```
 
 For an installation that others use, see [start small, go big](adoption.md) and the [security model](security.md).

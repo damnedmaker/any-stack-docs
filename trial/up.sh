@@ -29,12 +29,14 @@ mkdir -p keys
 [ -s keys/master.key ] || openssl rand -base64 32 >keys/master.key
 [ -s keys/age-trial.key ] || age-keygen -pq=false | grep AGE-SECRET-KEY >keys/age-trial.key
 # The PGP key opens every file that any-secrets writes, without any-secrets.
-if [ ! -s keys/pgp-public.asc ]; then
+# A missing export is written again from the key in keys/gnupg, if it is there.
+if [ ! -s keys/pgp-private.asc ] || [ ! -s keys/pgp-public.asc ]; then
   export GNUPGHOME="$PWD/keys/gnupg"
-  rm -rf "$GNUPGHOME" && mkdir -p "$GNUPGHOME"
-  gpg --batch --quiet --passphrase '' --quick-generate-key 'any trial <trial@example.com>' rsa3072 encr never
-  gpg --batch --armor --export trial@example.com >keys/pgp-public.asc
+  mkdir -p "$GNUPGHOME"
+  gpg --batch --list-secret-keys trial@example.com >/dev/null 2>&1 ||
+    gpg --batch --quiet --passphrase '' --quick-generate-key 'any trial <trial@example.com>' rsa3072 encr never
   gpg --batch --armor --export-secret-keys trial@example.com >keys/pgp-private.asc
+  gpg --batch --armor --export trial@example.com >keys/pgp-public.asc
 fi
 
 put namespace "$ns"
