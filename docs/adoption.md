@@ -23,7 +23,7 @@ Know before you start: without a login there is no access control, so any-sdd ca
 
 Skills can start on the laptop too: [write one and publish it](https://github.com/damnedmaker/any-skills/blob/main/docs/quickstart/local-cli.md) with any-skills.
 
-To see the memory servers together on Kubernetes without a cluster of your own, [try them on minikube](trial.md).
+To see the memory servers and the session operator on one machine, without a cluster of your own, [try them on minikube](trial.md).
 
 ## A shared service
 

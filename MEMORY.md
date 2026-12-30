@@ -16,3 +16,4 @@
 - 2026-12-30: trial: age-keygen 1.4 makes post-quantum keys unless told `-pq=false`; any-secrets takes native X25519 only.
 - 2026-12-30: the session wrapper image in docs/examples stays ghcr.io/szymonrychu/any-agents-session-wrapper:0.21.0 after the move to damnedmaker: that tag exists only under the old owner; change owner and tag together when the examples move to a newer release.
 - 2026-12-30: GitHub disables scheduled workflows of a public repo after 60 days without activity, so the weekly trial run can stop silently.
+- 2026-12-30: trial: the operator ran on minikube 1.39.0 with Cilium but without cilium-envoy (its image was not reachable where it was tried); the stand-in model is its AgentAuth endpoint, and any-rag refuses new collections without a login, so demo documents go into `docs`.
