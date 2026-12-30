@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Load demo data into any-rag, any-sdd and any-skills of the trial. All of it is
-# invented. Leave it out if you want empty servers. Safe to run again.
+# invented. Leave it out if you want empty servers. Safe to run again, but it skips
+# a spec that exists: a task or decision that a stopped run left out stays out.
 set -euo pipefail
 cd "$(dirname "$0")"
 

@@ -37,7 +37,9 @@ helm upgrade --install any-agents-session-operator "$chart" --version "$version"
 # From here on in the namespace of the sessions.
 ns=$sessions
 put configmap stand-in-model --from-file=model.py
-sed "s/VERSION/$version/" sessions.yaml | k apply -f -
+# The checksum restarts the stand-in when model.py changed.
+checksum=$(openssl sha256 <model.py | awk '{print $NF}')
+sed "s/VERSION/$version/; s/CHECKSUM/$checksum/" sessions.yaml | k apply -f -
 k rollout status deployment/stand-in-model --timeout=10m
 # The token of the pool, which ask.sh needs.
 k wait --for=create secret/stand-in-token --timeout=2m

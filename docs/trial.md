@@ -7,7 +7,8 @@ any-rag, any-sdd, any-skills and any-secrets with their database, on one machine
 ## You need
 
 - A container runtime that minikube can use, such as Docker, with 4 GB of memory and 2 CPUs to spare. The memory servers took about 1.8 GB when idle. With the operator and two sessions, and without any-secrets, the node took about 2.3 GB.
-- [minikube](https://minikube.sigs.k8s.io/), `kubectl` and Helm 3.8 or newer.
+- [minikube](https://minikube.sigs.k8s.io/), `kubectl` 1.31 or newer and Helm 3.8 or newer.
+- For the operator part, an x86-64 machine: the operator and session wrapper images are built for amd64 only.
 - `age-keygen` from [age](https://github.com/FiloSottile/age) 1.3 or newer, `gpg`, `htpasswd` (package `apache2-utils` or `httpd-tools`), `openssl`, `curl`, `jq` and `git`.
 
 It was tried on Linux only.
@@ -69,6 +70,8 @@ The call passes the file text directly. In a real installation an agent gets a o
 ./operator.sh
 ```
 
+If you installed the trial from an earlier version of this page, it has no database for the operator: [remove it](#remove-it) and install again.
+
 Send a message to a session of the pool `stand-in`. A pod starts, Claude Code runs in it, and [ask.sh](https://github.com/damnedmaker/any-stack-docs/blob/main/trial/ask.sh) prints the answer:
 
 ```sh ci
@@ -86,10 +89,13 @@ kubectl --context any-trial -n any-trial-sessions create secret generic own-key 
 ./ask.sh own-key 'Say hello'
 ```
 
-The key goes into a Secret of your cluster. A proxy beside the agent adds it to its requests; the agent itself does not get it. Remove the key and the session when you are done:
+This path was not tried with a real key.
+
+The key goes into a Secret of your cluster. A proxy beside the agent adds it to its requests; the agent cannot read it, but it can spend your credential through the allowed host: sessions run with permission prompts switched off, and an idle session lives for an hour by default. Remove the key when you are done, and all sessions, the stand-in's too:
 
 ```sh
-kubectl --context any-trial -n any-trial-sessions delete secret/own-key sessions --all
+kubectl --context any-trial -n any-trial-sessions delete secret own-key
+kubectl --context any-trial -n any-trial-sessions delete sessions --all
 ```
 
 ## Demo data

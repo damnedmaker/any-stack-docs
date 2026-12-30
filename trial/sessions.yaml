@@ -11,6 +11,7 @@ spec:
   template:
     metadata:
       labels: {app: stand-in-model}
+      annotations: {checksum/model: "CHECKSUM"}
     spec:
       containers:
         - name: model
