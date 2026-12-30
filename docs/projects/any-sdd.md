@@ -5,10 +5,10 @@ can answer and approve them.
 
 ## Start here
 
-- Quick start: [one spec with one card](https://github.com/szymonrychu/any-sdd/blob/main/docs/quickstart/1-first-spec.md)
-- Deploy: [one container](https://github.com/szymonrychu/any-sdd/blob/main/docs/quickstart/service.md), [Kubernetes](https://github.com/szymonrychu/any-sdd/blob/main/docs/running/kubernetes.md)
-- Upgrade and move data: [migration](https://github.com/szymonrychu/any-sdd/blob/main/docs/guides/migration.md)
-- Tenants: [OIDC and tenants](https://github.com/szymonrychu/any-sdd/blob/main/docs/guides/oidc-and-tenants.md)
+- Quick start: [one spec with one card](https://github.com/damnedmaker/any-sdd/blob/main/docs/quickstart/1-first-spec.md)
+- Deploy: [one container](https://github.com/damnedmaker/any-sdd/blob/main/docs/quickstart/service.md), [Kubernetes](https://github.com/damnedmaker/any-sdd/blob/main/docs/running/kubernetes.md)
+- Upgrade and move data: [migration](https://github.com/damnedmaker/any-sdd/blob/main/docs/guides/migration.md)
+- Tenants: [OIDC and tenants](https://github.com/damnedmaker/any-sdd/blob/main/docs/guides/oidc-and-tenants.md)
 
 ## What it does
 
@@ -19,11 +19,11 @@ agents reach over a command line, MCP, HTTP and a web UI.
 A question can have follow-ups that unlock only when their option is picked. A spec cannot be
 approved while a question is open.
 
-![Web UI review page of a demo spec: one answered question, an open follow-up with its options and a recommended one, and a locked follow-up below it](https://raw.githubusercontent.com/szymonrychu/any-sdd/d15ea6bc798fa26d629bf8865955c587a3fd7757/docs/images/web-review.png)
+![Web UI review page of a demo spec: one answered question, an open follow-up with its options and a recommended one, and a locked follow-up below it](https://raw.githubusercontent.com/damnedmaker/any-sdd/d15ea6bc798fa26d629bf8865955c587a3fd7757/docs/images/web-review.png)
 
 After approval the work is cut into tasks with dependencies, so progress and blockers are visible.
 
-![Web UI board of a demo web shop: specs as cards in one column per status](https://raw.githubusercontent.com/szymonrychu/any-sdd/d15ea6bc798fa26d629bf8865955c587a3fd7757/docs/images/web-board.png)
+![Web UI board of a demo web shop: specs as cards in one column per status](https://raw.githubusercontent.com/damnedmaker/any-sdd/d15ea6bc798fa26d629bf8865955c587a3fd7757/docs/images/web-board.png)
 
 ## For whom
 
@@ -43,9 +43,9 @@ It is at version 0.x: upgrades may change commands, tools and layout.
 
 ## Read more
 
-- [any-sdd on GitHub](https://github.com/szymonrychu/any-sdd)
-- [Documentation](https://github.com/szymonrychu/any-sdd/blob/main/docs/README.md)
-- [Limits](https://github.com/szymonrychu/any-sdd/blob/main/docs/limits.md)
+- [any-sdd on GitHub](https://github.com/damnedmaker/any-sdd)
+- [Documentation](https://github.com/damnedmaker/any-sdd/blob/main/docs/README.md)
+- [Limits](https://github.com/damnedmaker/any-sdd/blob/main/docs/limits.md)
 
 On this site: [spec-driven tools compared](../compare/spec-driven.md),
 [architecture](../architecture.md), [security model](../security.md).

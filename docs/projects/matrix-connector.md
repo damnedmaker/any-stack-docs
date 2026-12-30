@@ -5,7 +5,7 @@ Talk to your coding agents from a chat room.
 ## What it does
 
 An agent session on a cluster is reached through an HTTP API, not where people talk. The
-[any-agents-matrix-connector](https://github.com/szymonrychu/any-agents-matrix-connector) turns a Matrix room into the way in:
+[any-agents-matrix-connector](https://github.com/damnedmaker/any-agents-matrix-connector) turns a Matrix room into the way in:
 a message in the room becomes a message for a session pool of the
 [session operator](session-operator.md), and the agent answers in that room with a tool.
 
@@ -15,7 +15,7 @@ owner's and what a message may trigger. A chat of a Matrix bridge is a room like
 It is one process with no database: the messages and its place in them are in Matrix, the queue is
 in the operator, and the settings are Kubernetes custom resources.
 
-![Terminal: the connector and the room, both accepted](https://raw.githubusercontent.com/szymonrychu/any-agents-matrix-connector/92263086a82c18fcbf30291de4413e5734b2716a/docs/images/step-1-objects.svg)
+![Terminal: the connector and the room, both accepted](https://raw.githubusercontent.com/damnedmaker/any-agents-matrix-connector/92263086a82c18fcbf30291de4413e5734b2716a/docs/images/step-1-objects.svg)
 
 ```text
 $ kubectl -n sessions get amc,amr
@@ -26,7 +26,7 @@ NAME                                  ACCEPTED   POOL   AGE
 agentmatrixroom.any-agents.io/first   True       chat   0s
 ```
 
-![Terminal: the connector's counters after messages: some posted to the agent, some ignored, one reply sent](https://raw.githubusercontent.com/szymonrychu/any-agents-matrix-connector/92263086a82c18fcbf30291de4413e5734b2716a/docs/images/step-2-counters.svg)
+![Terminal: the connector's counters after messages: some posted to the agent, some ignored, one reply sent](https://raw.githubusercontent.com/damnedmaker/any-agents-matrix-connector/92263086a82c18fcbf30291de4413e5734b2716a/docs/images/step-2-counters.svg)
 
 ```text
 $ curl -s localhost:9090/metrics | grep -E '^amc_(inbound|sends)_total'
@@ -53,8 +53,8 @@ and it is at version 0.x: upgrades may change objects and settings.
 
 ## Read more
 
-- [any-agents-matrix-connector on GitHub](https://github.com/szymonrychu/any-agents-matrix-connector)
-- [Documentation](https://github.com/szymonrychu/any-agents-matrix-connector/blob/main/docs/README.md)
-- [Limits](https://github.com/szymonrychu/any-agents-matrix-connector/blob/main/docs/limits.md)
+- [any-agents-matrix-connector on GitHub](https://github.com/damnedmaker/any-agents-matrix-connector)
+- [Documentation](https://github.com/damnedmaker/any-agents-matrix-connector/blob/main/docs/README.md)
+- [Limits](https://github.com/damnedmaker/any-agents-matrix-connector/blob/main/docs/limits.md)
 
 On this site: [architecture](../architecture.md), [security model](../security.md).

@@ -9,7 +9,7 @@ This repository is public: no secrets, internal hostnames or private names.
   relative `.md` links between pages. `docs/_index.md` is the start page: its
   title and first paragraph are the first screen.
 - `images.lock`: the pictures, as `repository commit file`. Write one in a page as
-  `![alt](https://raw.githubusercontent.com/szymonrychu/<repo>/<commit>/docs/images/<file>)`.
+  `![alt](https://raw.githubusercontent.com/damnedmaker/<repo>/<commit>/docs/images/<file>)`.
   Never copy a picture into this repository.
 - `images.lock` also pins any-sdd's read-only review page (`demo/`) at a release
   commit: move it to the newest any-sdd release when you move the pin. Only a link

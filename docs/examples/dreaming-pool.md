@@ -4,14 +4,14 @@ Once a day a `Schedule` starts an agent that reads the runs that ended since its
 
 These manifests were not run end to end. CI only checks them against the CRD schemas, as said on the [examples page](_index.md).
 
-It follows the operator's [examples/dream.yaml](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/examples/dream.yaml) and [examples/data-mcp.yaml](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/examples/data-mcp.yaml), with [any-rag](../projects/any-rag.md) as the notes server.
+It follows the operator's [examples/dream.yaml](https://github.com/damnedmaker/any-agents-session-operator/blob/v0.21.0/examples/dream.yaml) and [examples/data-mcp.yaml](https://github.com/damnedmaker/any-agents-session-operator/blob/v0.21.0/examples/data-mcp.yaml), with [any-rag](../projects/any-rag.md) as the notes server.
 
 ## Before you apply
 
-- The session operator 0.21.0 is installed as a release `aaso` in the namespace `any-agents-session-operator`, with a `sessions` namespace and the Secret `claude-login` in it: its [install guide](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/install.md).
-- Its chart has the [MCP server for data](https://github.com/szymonrychu/any-agents-session-operator/blob/v0.21.0/docs/mcp.md#turn-it-on) on with a static token from the Secret `data-mcp`, and `networkPolicy.enabled`. `serviceNamespaces` lists `any-agents-session-operator` and `tools`. The head of `examples/data-mcp.yaml` has the values and the commands for the two Secrets.
-- any-rag 0.28.3 runs as a release `any-rag` in the namespace `tools`, with OIDC: its [Kubernetes guide](https://github.com/szymonrychu/any-rag/blob/v0.28.3/docs/running/kubernetes.md).
-- Your identity provider has a client for the agent with the client credentials grant. Its access token carries the audience of any-rag, the claim `typ` equal to `Bearer` and a group `note-writers`: see [OIDC and access](https://github.com/szymonrychu/any-rag/blob/v0.28.3/docs/guides/oidc-and-access.md). Its secret is in the Secret `notes-mcp` of `sessions`, key `clientSecret`.
+- The session operator 0.21.0 is installed as a release `aaso` in the namespace `any-agents-session-operator`, with a `sessions` namespace and the Secret `claude-login` in it: its [install guide](https://github.com/damnedmaker/any-agents-session-operator/blob/v0.21.0/docs/install.md).
+- Its chart has the [MCP server for data](https://github.com/damnedmaker/any-agents-session-operator/blob/v0.21.0/docs/mcp.md#turn-it-on) on with a static token from the Secret `data-mcp`, and `networkPolicy.enabled`. `serviceNamespaces` lists `any-agents-session-operator` and `tools`. The head of `examples/data-mcp.yaml` has the values and the commands for the two Secrets.
+- any-rag 0.28.3 runs as a release `any-rag` in the namespace `tools`, with OIDC: its [Kubernetes guide](https://github.com/damnedmaker/any-rag/blob/v0.28.3/docs/running/kubernetes.md).
+- Your identity provider has a client for the agent with the client credentials grant. Its access token carries the audience of any-rag, the claim `typ` equal to `Bearer` and a group `note-writers`: see [OIDC and access](https://github.com/damnedmaker/any-rag/blob/v0.28.3/docs/guides/oidc-and-access.md). Its secret is in the Secret `notes-mcp` of `sessions`, key `clientSecret`.
 
 The collection and who may use it are any-rag chart values. Helm replaces lists, so add these entries to the `collections` and `access.rules` you already have. The first matching rule wins.
 

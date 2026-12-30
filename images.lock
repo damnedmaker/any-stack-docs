@@ -1,4 +1,4 @@
-# repository under github.com/szymonrychu, commit, file in docs/images
+# repository under github.com/damnedmaker, commit, file in docs/images
 # "demo/" is the whole folder docs/demo, served as /demo/: pin a release commit.
 # any-sdd v0.43.0
 any-sdd 364e6772f9ecdedae2e5f6275dcb7550a9cf3949 demo/
