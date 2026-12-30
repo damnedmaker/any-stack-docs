@@ -10,6 +10,6 @@ The releases of the projects that the maintainers ran side by side after a round
 
 Each release was deployed to the maintainers' own cluster, one at a time, and watched for about ten minutes: pods up, no restarts, no error or warning lines in the logs.
 
-This is not an end-to-end test of every combination. On 2026-12-30, agent sessions that were already running kept the wrapper image of the earlier session operator, 0.24.0.
+This is not an end-to-end test of every combination. In the test of 2026-12-30, agent sessions used a custom image of the maintainers built on the 0.24.0 session wrapper; the 0.25.0 wrapper image was not exercised.
 
 Upgrade steps are in each project's own guides; see [Start small, go big](adoption.md).
